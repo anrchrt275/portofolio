@@ -148,11 +148,36 @@
     [data-theme="dark"] .article-media,
     [data-theme="dark"] .ritest-media,
     [data-theme="dark"] .matrix-preview-col,
+    [data-theme="dark"] .vocaquill-media,
     [data-theme="dark"] .github-profile-media,
     [data-theme="dark"] .repo-media,
     [data-theme="dark"] .research-media,
     [data-theme="dark"] .cv-media {
       background-color: #1e293b;
+    }
+
+    [data-theme="dark"] .section-vocaquill {
+      background: linear-gradient(180deg, #1c0b10 0%, #14080b 100%);
+    }
+
+    [data-theme="dark"] .section-vocaquill .section-index,
+    [data-theme="dark"] .section-vocaquill .telemetry-grid dt {
+      color: #fda4af;
+    }
+
+    [data-theme="dark"] .section-vocaquill .btn-primary {
+      background-color: #be123c;
+      border-color: #be123c;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .section-vocaquill .btn-primary:hover {
+      background-color: #9f1239;
+      border-color: #9f1239;
+    }
+
+    [data-theme="dark"] .section-vocaquill .vocaquill-card:hover {
+      border-color: #fda4af;
     }
 
     [data-theme="dark"] .btn-outline:hover,
@@ -1568,6 +1593,83 @@
     }
 
     /* ==========================================================================
+       Bagian 3: Aplikasi Web VocaQuill
+       ========================================================================== */
+    .section-vocaquill {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+    }
+
+    .section-vocaquill .section-index,
+    .section-vocaquill .telemetry-grid dt {
+      color: #be123c;
+    }
+
+    .section-vocaquill .btn-primary {
+      background-color: #be123c;
+      border-color: #be123c;
+      box-shadow: 0 3px 10px rgba(190, 18, 60, 0.24);
+    }
+
+    .section-vocaquill .btn-primary:hover {
+      background-color: #9f1239;
+      border-color: #9f1239;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.32);
+    }
+
+    .section-vocaquill .vocaquill-card:hover {
+      border-color: #be123c;
+    }
+
+    .vocaquill-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      position: relative;
+      transition: border-color 200ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vocaquill-card:hover {
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .vocaquill-media {
+      position: relative;
+      background-color: #ffe4e6;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .vocaquill-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vocaquill-card:hover .vocaquill-img {
+      transform: scale(1.02);
+    }
+
+    .vocaquill-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
        Bagian 4: Preview CV
        ========================================================================== */
     .section-cv {
@@ -2047,6 +2149,19 @@
         grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
       }
 
+      .vocaquill-card {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+
+      .vocaquill-media {
+        aspect-ratio: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+      }
+
       .research-media {
         aspect-ratio: auto;
         display: flex;
@@ -2318,6 +2433,7 @@
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <a href="#blog-wisata" class="nav-link">Blog Wisata</a>
         <a href="#ritest" class="nav-link">RiTest Speedtest</a>
+        <a href="#vocaquill" class="nav-link">VocaQuill</a>
         <a href="#github-proyek" class="nav-link">GitHub &amp; Proyek</a>
         <a href="#cv" class="nav-link">CV</a>
       </nav>
@@ -2358,6 +2474,7 @@
         <nav aria-label="Navigasi seluler" class="mobile-nav-links">
           <a href="#blog-wisata" class="mobile-nav-link">Blog Wisata</a>
           <a href="#ritest" class="mobile-nav-link">RiTest Speedtest</a>
+          <a href="#vocaquill" class="mobile-nav-link">VocaQuill</a>
           <a href="#github-proyek" class="mobile-nav-link">GitHub &amp; Proyek</a>
           <a href="#cv" class="mobile-nav-link">CV</a>
         </nav>
@@ -2367,6 +2484,8 @@
             class="btn btn-outline btn-block">Buka Blog Wisata</a>
           <a href="https://speedtest.bersama.cloud" target="_blank" rel="noopener noreferrer"
             class="btn btn-primary btn-block">Buka RiTest Speedtest</a>
+          <a href="https://vocaquill.vercel.app/" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline btn-block">Buka VocaQuill</a>
           <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer"
             class="btn btn-outline btn-block">Kunjungi GitHub (@anrchrt275)</a>
           <a href="https://drive.google.com/file/d/1KPsnBB0l8sx63VONZc13gNJt0K5tpVL8/view?usp=drive_link"
@@ -2782,12 +2901,70 @@
       </div>
     </section>
 
-    <!-- Bagian 3: Preview GitHub & Proyek -->
+    <!-- Bagian 3: Preview VocaQuill -->
+    <section id="vocaquill" class="section section-vocaquill" aria-labelledby="heading-vocaquill">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / Aplikasi Web Edukasi</span>
+            <h2 id="heading-vocaquill" class="section-title">VocaQuill (vocaquill.vercel.app)</h2>
+            <p class="section-subtitle">
+              Aplikasi web pembelajaran bahasa Inggris tingkat pemula untuk berlatih baca, dengar, dan eja melalui fonetik, kosakata, kata kerja, pola kalimat, serta kuis latihan.
+            </p>
+          </div>
+          <a href="https://vocaquill.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Buka VocaQuill
+          </a>
+        </div>
+
+        <article class="vocaquill-card">
+          <div class="vocaquill-media">
+            <button type="button" class="media-trigger js-lightbox-trigger"
+              data-img="gambar/vocaquill/vocaquill-preview.jpg"
+              data-title="VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris"
+              data-caption="Antarmuka pembelajaran bahasa Inggris pemula dengan tab Fonetik (0/20), Kosakata (0/35), Kata Kerja (0/25), Kalimat (50), Kuis Latihan, serta kartu pelafalan interaktif."
+              aria-label="Perbesar pratinjau aplikasi VocaQuill">
+              <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot aplikasi VocaQuill asli -->
+              <img src="gambar/vocaquill/vocaquill-preview.jpg"
+                alt="Antarmuka VocaQuill menampilkan tab Fonetik, Kosakata, Kata Kerja, Kalimat, Kuis Latihan, pelacakan Progres Dikuasai 0/80, serta kartu Cat, Cake, Bed, dan See"
+                width="1024" height="512" loading="lazy" class="vocaquill-img">
+            </button>
+          </div>
+
+          <div class="vocaquill-body">
+            <h3 class="ritest-card-title">VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris</h3>
+            <p class="ritest-card-desc">
+              Dirancang dengan panduan <strong>3 Pilar Dasar Bahasa Inggris</strong>, filter kategori fonetik (Vokal, Konsonan Khusus, Huruf Bisu), toggle Tampilkan Arti, audio pelafalan, dan pelacakan progres penguasaan materi.
+            </p>
+            <dl class="telemetry-grid">
+              <div>
+                <dt>Fonetik (0/20)</dt>
+                <dd>Short/Long vowel, konsonan &amp; huruf bisu</dd>
+              </div>
+              <div>
+                <dt>Kosakata &amp; Kata Kerja</dt>
+                <dd>35 kosakata dasar &amp; 25 kata kerja</dd>
+              </div>
+              <div>
+                <dt>Kalimat (50)</dt>
+                <dd>Pola kalimat dasar S + V + O</dd>
+              </div>
+              <div>
+                <dt>Kuis &amp; Progres</dt>
+                <dd>Pelacakan progres (0/80) &amp; kuis latihan</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bagian 4: Preview GitHub & Proyek -->
     <section id="github-proyek" class="section section-github" aria-labelledby="heading-github">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">03 / Profil &amp; Repositori Kode</span>
+            <span class="section-index">04 / Profil &amp; Repositori Kode</span>
             <h2 id="heading-github" class="section-title">Profil &amp; Proyek GitHub (@anrchrt275)</h2>
             <p class="section-subtitle">
               Arsip proyek pengembangan web, aplikasi mobile lintas platform, sistem informasi rumah sakit, serta riset
@@ -2977,7 +3154,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">04 / Curriculum Vitae</span>
+            <span class="section-index">05 / Curriculum Vitae</span>
             <h2 id="heading-cv" class="section-title">Pratinjau CV Andreas Rio Christian</h2>
             <p class="section-subtitle">
               Ringkasan dokumen Curriculum Vitae resmi sebelum Anda membuka berkas lengkapnya di Google Drive.
@@ -3180,7 +3357,7 @@
       }
 
       const revealTargets = document.querySelectorAll(
-        '.section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .github-profile-card, .repo-card, .research-card, .cv-card'
+        '.section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
       );
       revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
 
