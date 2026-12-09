@@ -452,7 +452,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px - (var(--nav-shrink) * 16px));
-      max-width: calc(var(--container-max) - (var(--nav-shrink) * 320px));
+      max-width: calc(var(--container-max) - (var(--nav-shrink) * 440px));
       z-index: 100;
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.9);
@@ -492,13 +492,22 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
+      max-width: calc((1 - var(--nav-shrink, 0)) * 160px);
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: calc(1 - var(--nav-shrink, 0));
       text-decoration: none;
       color: var(--ink);
       font-family: var(--font-display);
       font-weight: 700;
       font-size: calc(1.25rem - var(--nav-shrink, 0) * 0.14rem);
       letter-spacing: -0.02em;
-      transition: color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(calc(var(--nav-shrink, 0) * -10px));
+      transition: color 180ms ease;
+    }
+
+    .brand.is-hidden {
+      pointer-events: none;
     }
 
     .brand:hover {
@@ -3349,6 +3358,10 @@
           siteHeader.classList.toggle('is-scrolled', scrollTop > 12);
           const shrink = prefersReducedMotion ? 0 : Math.min(1, Math.max(0, scrollTop / 360));
           siteHeader.style.setProperty('--nav-shrink', shrink.toFixed(3));
+          const brandEl = siteHeader.querySelector('.brand');
+          if (brandEl) {
+            brandEl.classList.toggle('is-hidden', shrink >= 0.95);
+          }
         }
         if (scrollProgress) {
           scrollProgress.style.transform = `scaleX(${progress})`;
