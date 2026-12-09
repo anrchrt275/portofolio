@@ -451,8 +451,8 @@
       top: calc(14px - var(--nav-shrink) * 4px);
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px - (var(--nav-shrink) * 16px));
-      max-width: calc(var(--container-max) - (var(--nav-shrink) * 440px));
+      width: calc(100% - 24px);
+      max-width: var(--container-max);
       z-index: 100;
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.9);
@@ -483,9 +483,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: calc((1 - var(--nav-shrink, 0)) * 12px);
       min-height: calc(58px - var(--nav-shrink, 0) * 10px);
-      padding-inline: calc(18px - var(--nav-shrink, 0) * 4px) calc(8px - var(--nav-shrink, 0) * 2px);
+      padding-inline: calc(18px - var(--nav-shrink, 0) * 12px) calc(8px - var(--nav-shrink, 0) * 2px);
     }
 
     .brand {
@@ -3346,6 +3346,10 @@
 
       // 0. Scroll Progress Bar, Header Elevation & Back-to-Top
       const siteHeader = document.querySelector('.site-header');
+      const headerInner = siteHeader ? siteHeader.querySelector('.header-inner') : null;
+      const brandEl = siteHeader ? siteHeader.querySelector('.brand') : null;
+      const desktopNav = siteHeader ? siteHeader.querySelector('.desktop-nav') : null;
+      const headerActions = siteHeader ? siteHeader.querySelector('.header-actions') : null;
       const scrollProgress = document.getElementById('scroll-progress');
       const backToTopBtn = document.getElementById('back-to-top');
 
@@ -3358,9 +3362,17 @@
           siteHeader.classList.toggle('is-scrolled', scrollTop > 12);
           const shrink = prefersReducedMotion ? 0 : Math.min(1, Math.max(0, scrollTop / 360));
           siteHeader.style.setProperty('--nav-shrink', shrink.toFixed(3));
-          const brandEl = siteHeader.querySelector('.brand');
           if (brandEl) {
             brandEl.classList.toggle('is-hidden', shrink >= 0.95);
+          }
+
+          if (window.innerWidth >= 1024 && desktopNav && headerActions && headerInner) {
+            const fullWidth = Math.min(1180, window.innerWidth - 24);
+            const compactWidth = desktopNav.offsetWidth + headerActions.offsetWidth + 22;
+            const currentWidth = fullWidth - (fullWidth - compactWidth) * shrink;
+            siteHeader.style.width = `${Math.round(currentWidth)}px`;
+          } else {
+            siteHeader.style.width = '';
           }
         }
         if (scrollProgress) {
@@ -3372,6 +3384,7 @@
       }
 
       window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
       updateScrollUI();
 
       if (backToTopBtn) {
