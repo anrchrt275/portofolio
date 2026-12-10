@@ -492,22 +492,27 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      max-width: calc((1 - var(--nav-shrink, 0)) * 160px);
-      overflow: hidden;
       white-space: nowrap;
-      opacity: calc(1 - var(--nav-shrink, 0));
       text-decoration: none;
       color: var(--ink);
       font-family: var(--font-display);
       font-weight: 700;
       font-size: calc(1.25rem - var(--nav-shrink, 0) * 0.14rem);
       letter-spacing: -0.02em;
-      transform: translateX(calc(var(--nav-shrink, 0) * -10px));
       transition: color 180ms ease;
     }
 
-    .brand.is-hidden {
-      pointer-events: none;
+    @media (min-width: 1024px) {
+      .brand {
+        max-width: calc((1 - var(--nav-shrink, 0)) * 160px);
+        overflow: hidden;
+        opacity: calc(1 - var(--nav-shrink, 0));
+        transform: translateX(calc(var(--nav-shrink, 0) * -10px));
+      }
+
+      .brand.is-hidden {
+        pointer-events: none;
+      }
     }
 
     .brand:hover {
@@ -663,9 +668,10 @@
       border-radius: 999px;
       color: var(--ink-muted);
       text-decoration: none;
-      font-size: 0.6875rem;
+      font-size: clamp(0.625rem, 2.5vw, 0.72rem);
       font-weight: 600;
       line-height: 1.1;
+      white-space: nowrap;
       transition: background-color 180ms ease, color 180ms ease, transform 160ms ease;
     }
 
@@ -1127,7 +1133,7 @@
       margin: auto 0 0;
       padding-top: 4px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
       gap: 10px;
     }
 
@@ -1297,7 +1303,7 @@
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: 10px;
     }
 
@@ -1591,6 +1597,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
 
     .repo-actions {
@@ -1783,7 +1790,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 280px;
+      min-width: min(280px, calc(100vw - 32px));
       max-width: calc(100vw - 32px);
       padding: 12px 14px 15px;
       border-radius: 14px;
