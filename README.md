@@ -2,7 +2,7 @@
 
 Halaman web portofolio dan showcase interaktif milik **Andreas Rio Christian**, mahasiswa Teknologi Informasi (Semester 7) Universitas Darma Persada dengan fokus pada **Web Development**, **Antarmuka Responsif**, serta **Infrastruktur Server & Jaringan**.
 
-**Pratinjau Online:** [portofolio-andreasrioc.vercel.app](https://portofolio-andreasrioc.vercel.app/)  
+**Pratinjau Online:** [portofolio-gamma-six-53.vercel.app](https://portofolio-gamma-six-53.vercel.app/)  
 **Curriculum Vitae (PDF):** [Lihat CV di Google Drive](https://drive.google.com/file/d/1KPsnBB0l8sx63VONZc13gNJt0K5tpVL8/view?usp=drive_link)
 
 ---
