@@ -226,16 +226,16 @@
 
     .btn-outline {
       background-color: var(--surface);
-      color: var(--ink);
-      border-color: var(--border-strong);
+      color: var(--accent-text);
+      border-color: var(--accent);
       box-shadow: var(--shadow-sm);
     }
 
     .btn-outline:hover {
-      background-color: var(--accent-soft);
+      background-color: var(--accent);
       border-color: var(--accent);
-      color: var(--accent-text);
-      box-shadow: 0 6px 18px var(--accent-soft);
+      color: var(--on-accent);
+      box-shadow: 0 6px 18px var(--accent-glow);
     }
 
     /* ==========================================================================
@@ -603,49 +603,12 @@
       left: 28px;
       bottom: 34px;
       align-items: flex-start;
-      gap: 14px;
     }
 
     .hero-corner-br {
       right: 28px;
       bottom: 34px;
       text-align: right;
-    }
-
-    .hero-poster-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 1.5px solid var(--accent);
-      background-color: var(--accent);
-      color: var(--on-accent);
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 6px 20px var(--accent-glow);
-      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hero-poster-cta:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--on-accent);
-      box-shadow: 0 10px 26px var(--accent-glow);
-      transform: translateY(-2px);
-    }
-
-    .hero-poster-cta svg {
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hero-poster-cta:hover svg {
-      transform: translateY(3px);
     }
 
     @media (max-width: 1023px) {
@@ -678,25 +641,13 @@
 
       .hero-poster-stage {
         padding-top: 68px;
-        padding-bottom: 24px;
+        padding-bottom: 0;
       }
 
       .hero-corner-tl,
       .hero-corner-tr,
+      .hero-corner-bl,
       .hero-corner-br {
-        display: none;
-      }
-
-      .hero-corner-bl {
-        position: relative;
-        left: auto;
-        bottom: auto;
-        margin-top: 16px;
-        align-items: center;
-        text-align: center;
-      }
-
-      .hero-corner-bl .hero-corner-text {
         display: none;
       }
 
@@ -713,16 +664,18 @@
       background-color: var(--bg);
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
+    .section-about .section-index {
+      margin-bottom: 28px;
+    }
+
+    .about-copy {
+      max-width: 72ch;
+      margin-inline: auto;
+      text-align: justify;
     }
 
     .about-lead {
       margin: 0 0 16px;
-      max-width: 62ch;
       font-size: 1.0625rem;
       line-height: 1.75;
       color: var(--ink-secondary);
@@ -730,50 +683,6 @@
 
     .about-lead-last {
       margin-bottom: 0;
-    }
-
-    .about-actions {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .about-highlights {
-      margin: 0;
-      padding: 24px;
-      list-style: none;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .about-highlight-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding-left: 14px;
-      border-left: 2px solid var(--accent);
-    }
-
-    .about-highlight-value {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .about-highlight-label {
-      font-size: 0.875rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
     }
 
     /* ==========================================================================
@@ -2065,12 +1974,6 @@
         padding: 0;
       }
 
-      .about-grid {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-        gap: 48px;
-        align-items: center;
-      }
-
       .section {
         padding-block: 84px;
       }
@@ -2513,20 +2416,10 @@
           </div>
         </div>
 
-        <div class="hero-corner hero-corner-bl">
-          <div class="hero-corner-text" aria-hidden="true">
-            <span>KODE BERSIH</span><br>
-            <span>SERVER AMAN</span><br>
-            <span>UI RESPONSIF</span>
-          </div>
-          <a href="#tentang-saya" class="hero-poster-cta">
-            <span>Tentang Saya</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
-          </a>
+        <div class="hero-corner hero-corner-bl" aria-hidden="true">
+          <span>KODE BERSIH</span>
+          <span>SERVER AMAN</span>
+          <span>UI RESPONSIF</span>
         </div>
 
         <div class="hero-corner hero-corner-br" aria-hidden="true">
@@ -2538,48 +2431,19 @@
     </section>
 
     <!-- Bagian 00: Tentang Saya -->
-    <section id="tentang-saya" class="section section-about" aria-labelledby="heading-about">
+    <section id="tentang-saya" class="section section-about" aria-label="Tentang Saya">
       <div class="container">
-        <div class="about-grid">
-          <div class="about-copy">
-            <span class="section-index">00 / Tentang Saya</span>
-            <h2 id="heading-about" class="section-title">Andreas Rio Christian</h2>
-            <p class="about-lead">
-              Saya Andreas Rio Christian, mahasiswa Teknologi Informasi semester 7. Minat dan pengalaman saya berfokus
-              pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif, serta konfigurasi server dan
-              jaringan.
-            </p>
-            <p class="about-lead about-lead-last">
-              Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
-              terstruktur rapi, server yang aman dan stabil, serta antarmuka yang ramah bagi semua pengguna.
-            </p>
-            <div class="about-actions">
-              <a href="#ritest" class="btn btn-primary">
-                <span>Eksplorasi Karya</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-              <a href="#cv" class="btn btn-outline">Lihat CV</a>
-            </div>
-          </div>
-
-          <ul class="about-highlights" aria-label="Ringkasan profil">
-            <li class="about-highlight-item">
-              <strong class="about-highlight-value">04+ Proyek Publik</strong>
-              <span class="about-highlight-label">Web, aplikasi mobile lintas platform, dan riset NLP</span>
-            </li>
-            <li class="about-highlight-item">
-              <strong class="about-highlight-value">Full-Stack &amp; Jaringan</strong>
-              <span class="about-highlight-label">Pengembangan web, antarmuka responsif, dan konfigurasi server</span>
-            </li>
-            <li class="about-highlight-item">
-              <strong class="about-highlight-value">Jakarta, Indonesia</strong>
-              <span class="about-highlight-label">Teknologi Informasi, Universitas Darma Persada</span>
-            </li>
-          </ul>
+        <span class="section-index">00 / Tentang Saya</span>
+        <div class="about-copy">
+          <p class="about-lead">
+            Saya Andreas Rio Christian, mahasiswa Teknologi Informasi semester 7. Minat dan pengalaman saya berfokus
+            pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif, serta konfigurasi server dan
+            jaringan.
+          </p>
+          <p class="about-lead about-lead-last">
+            Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
+            terstruktur rapi, server yang aman dan stabil, serta antarmuka yang ramah bagi semua pengguna.
+          </p>
         </div>
       </div>
     </section>
@@ -2596,7 +2460,7 @@
               di pesisir selatan Jawa dan Lombok.
             </p>
           </div>
-          <a href="https://andreas278.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <a href="https://andreas278.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Kunjungi andreas278.blogspot.com
           </a>
         </div>
@@ -3039,7 +2903,7 @@
               analisis sentimen NLP.
             </p>
           </div>
-          <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Kunjungi GitHub (@anrchrt275)
           </a>
         </div>
@@ -3465,7 +3329,7 @@
       }
 
       const revealTargets = document.querySelectorAll(
-        '.about-copy, .about-highlights, .section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
+        '.about-copy, .section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
       );
       revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
 
