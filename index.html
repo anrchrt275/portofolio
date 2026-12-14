@@ -25,30 +25,31 @@
     rel="stylesheet">
   <style>
     /* ==========================================================================
-       Design System Tokens (Bold Futuristic Editorial)
+       Design System Tokens (Electric Cobalt, Obsidian & Vibrant Crimson)
        ========================================================================== */
     :root {
-      --bg: #ECEFF2;
-      --bg-alt: #E2E7EC;
+      --bg: #F2F4F8;
+      --bg-alt: #E6EAF2;
       --surface: #FFFFFF;
-      --surface-tint: #F3F5F7;
-      --ink: #17191C;
-      --ink-secondary: #3D424A;
-      --ink-muted: #68707C;
-      --border: rgba(23, 25, 28, 0.10);
-      --border-strong: rgba(23, 25, 28, 0.20);
-      --accent: #FF4832;
-      --accent-hover: #E03520;
-      --accent-text: #C82815;
+      --surface-tint: #EEF1F7;
+      --ink: #01000C;
+      --ink-secondary: #343746;
+      --ink-muted: #5C6075;
+      --border: rgba(1, 0, 12, 0.10);
+      --border-strong: rgba(1, 0, 12, 0.20);
+      --accent: #BF001E;
+      --accent-hover: #990018;
+      --accent-text: #BF001E;
+      --cobalt: #0002CC;
       --on-accent: #FFFFFF;
 
-      --accent-soft: rgba(255, 72, 50, 0.12);
-      --accent-glow: rgba(255, 72, 50, 0.28);
-      --glass-bg: rgba(236, 239, 242, 0.84);
-      --glass-bg-scrolled: rgba(255, 255, 255, 0.92);
-      --shadow-sm: 0 2px 10px rgba(23, 25, 28, 0.05);
-      --shadow-md: 0 12px 30px rgba(23, 25, 28, 0.09);
-      --shadow-lg: 0 20px 46px rgba(23, 25, 28, 0.14);
+      --accent-soft: rgba(191, 0, 30, 0.10);
+      --accent-glow: rgba(191, 0, 30, 0.28);
+      --glass-bg: rgba(242, 244, 248, 0.86);
+      --glass-bg-scrolled: rgba(255, 255, 255, 0.94);
+      --shadow-sm: 0 2px 10px rgba(1, 0, 12, 0.05);
+      --shadow-md: 0 12px 30px rgba(1, 0, 12, 0.09);
+      --shadow-lg: 0 20px 46px rgba(1, 0, 12, 0.14);
 
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -63,27 +64,28 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0A0A0A;
-      --bg-alt: #111114;
-      --surface: #16161A;
-      --surface-tint: #1E1E24;
+      --bg: #01000C;
+      --bg-alt: #080716;
+      --surface: #0E0D1F;
+      --surface-tint: #16152B;
       --ink: #F5F5F7;
-      --ink-secondary: #CDCBCA;
-      --ink-muted: #8A8A93;
+      --ink-secondary: #C8C8D4;
+      --ink-muted: #8B8BA0;
       --border: rgba(255, 255, 255, 0.10);
       --border-strong: rgba(255, 255, 255, 0.20);
-      --accent: #D41514;
-      --accent-hover: #F02625;
-      --accent-text: #F24C4B;
+      --accent: #E5092A;
+      --accent-hover: #FF2442;
+      --accent-text: #FF4D64;
+      --cobalt: #0002CC;
       --on-accent: #FFFFFF;
 
-      --accent-soft: rgba(212, 21, 20, 0.14);
-      --accent-glow: rgba(212, 21, 20, 0.35);
-      --glass-bg: rgba(10, 10, 10, 0.82);
-      --glass-bg-scrolled: rgba(22, 22, 26, 0.92);
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.50);
-      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.65);
+      --accent-soft: rgba(229, 9, 42, 0.15);
+      --accent-glow: rgba(229, 9, 42, 0.36);
+      --glass-bg: rgba(1, 0, 12, 0.82);
+      --glass-bg-scrolled: rgba(14, 13, 31, 0.92);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.70);
     }
 
     /* ==========================================================================
@@ -432,8 +434,8 @@
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 120;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
       padding: 6px;
       border-radius: 999px;
       background-color: var(--glass-bg-scrolled);
@@ -477,53 +479,173 @@
     }
 
     /* ==========================================================================
-       Hero Section (High-End Editorial Tech)
+       Hero Poster Section (Solid Electric Cobalt + Clean Portrait Cutout)
        ========================================================================== */
-    @keyframes eyebrowPulse {
-      0%,
-      100% {
-        opacity: 1;
-        box-shadow: 0 0 0 0 var(--accent-glow);
-      }
-
-      50% {
-        opacity: 0.7;
-        box-shadow: 0 0 0 6px transparent;
-      }
-    }
-
     .hero-section {
       position: relative;
       overflow: hidden;
-      padding-block: calc(var(--header-height) + 64px) 84px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #F4F6F8 0%, #ECEFF2 100%);
+      min-height: 100svh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #0002CC;
+      color: #FFFFFF;
     }
 
-    .hero-section::before {
-      content: "";
+    .hero-poster-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: calc(var(--header-height) + 34px) 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .hero-poster-title {
       position: absolute;
-      inset: 0;
+      inset: 48% 0 auto 0;
+      transform: translate3d(0, calc(-52% + var(--hero-parallax, 0px) * 0.22), 0);
+      z-index: 1;
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(3.9rem, 15.2vw, 13.5rem);
+      font-weight: 700;
+      line-height: 0.84;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: #FF122E;
       pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(23, 25, 28, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(23, 25, 28, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
+      user-select: none;
+      will-change: transform;
     }
 
-    [data-theme="dark"] .hero-section {
-      background:
-        radial-gradient(circle at 86% 18%, rgba(212, 21, 20, 0.14) 0%, transparent 44%),
-        #0A0A0A;
+    .hero-poster-title span {
+      display: block;
     }
 
-    [data-theme="dark"] .hero-section::before {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    .hero-poster-figure {
+      position: relative;
+      z-index: 2;
+      width: min(440px, 86vw);
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.06), 0);
+      will-change: transform;
+    }
+
+    @keyframes posterFloat {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -7px, 0);
+      }
+    }
+
+    .hero-poster-portrait {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: posterFloat 5.8s ease-in-out infinite;
+    }
+
+    .hero-poster-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-poster-figure:hover .hero-poster-img {
+      transform: scale(1.025);
+    }
+
+    .hero-corner {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-corner-tl {
+      top: calc(var(--header-height) + 38px);
+      left: 28px;
+      text-align: left;
+    }
+
+    .hero-corner-tr {
+      top: calc(var(--header-height) + 38px);
+      right: 28px;
+      text-align: right;
+    }
+
+    .hero-corner-bl {
+      left: 28px;
+      bottom: 34px;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-corner-br {
+      right: 28px;
+      bottom: 34px;
+      text-align: right;
+    }
+
+    .hero-poster-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #FFFFFF;
+      background-color: #01000C;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-poster-cta:hover {
+      background-color: #FF122E;
+      border-color: #FF122E;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .hero-poster-cta svg {
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-poster-cta:hover svg {
+      transform: translateY(3px);
     }
 
     @media (max-width: 1023px) {
@@ -554,77 +676,63 @@
         box-shadow: var(--shadow-md);
       }
 
-      .hero-section {
-        padding-block: 56px 68px;
+      .hero-poster-stage {
+        padding-top: 68px;
+        padding-bottom: 24px;
+      }
+
+      .hero-corner-tl,
+      .hero-corner-tr,
+      .hero-corner-br {
+        display: none;
+      }
+
+      .hero-corner-bl {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        margin-top: 16px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-corner-bl .hero-corner-text {
+        display: none;
+      }
+
+      .hero-poster-title {
+        top: 44%;
+        font-size: clamp(3.4rem, 19vw, 6.2rem);
       }
     }
 
-    .hero-grid {
-      position: relative;
-      z-index: 1;
+    /* ==========================================================================
+       Section 00: Tentang Saya
+       ========================================================================== */
+    .section-about {
+      background-color: var(--bg);
+    }
+
+    .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 44px;
-      align-items: center;
+      gap: 32px;
+      align-items: start;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background-color: var(--surface);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-secondary);
-      line-height: 1.25;
-      max-width: 100%;
-    }
-
-    .hero-eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      flex-shrink: 0;
-      animation: eyebrowPulse 2.2s ease-in-out infinite;
-    }
-
-    .hero-title {
-      margin: 0 0 22px;
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-
-    .hero-title-accent {
-      display: block;
-      font-style: normal;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .hero-lead {
+    .about-lead {
       margin: 0 0 16px;
-      max-width: 56ch;
+      max-width: 62ch;
       font-size: 1.0625rem;
-      line-height: 1.7;
+      line-height: 1.75;
       color: var(--ink-secondary);
     }
 
-    .hero-lead-last {
+    .about-lead-last {
       margin-bottom: 0;
     }
 
-    .hero-actions {
+    .about-actions {
       margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
@@ -632,117 +740,40 @@
       gap: 12px;
     }
 
-    .hero-stats {
-      margin: 32px 0 0;
-      padding: 20px 0 0;
-      border-top: 1px solid var(--border);
+    .about-highlights {
+      margin: 0;
+      padding: 24px;
       list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px 36px;
-    }
-
-    .hero-stat {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 18px;
     }
 
-    .hero-stat-value {
+    .about-highlight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .about-highlight-value {
       font-family: var(--font-display);
-      font-size: 1.125rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
       line-height: 1.2;
     }
 
-    .hero-stat-label {
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-      line-height: 1.35;
-    }
-
-    .hero-portrait-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-portrait-frame {
-      position: relative;
-      width: min(340px, 100%);
-      aspect-ratio: 4 / 5;
-    }
-
-    .hero-portrait-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 24px;
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 240ms ease;
-    }
-
-    .hero-portrait-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top,
-          rgba(10, 10, 10, 0.72) 0%,
-          rgba(10, 10, 10, 0.22) 34%,
-          transparent 62%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-portrait-frame:hover .hero-portrait-card {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .hero-portrait-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .hero-portrait-badge {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      max-width: calc(100% - 28px);
-      z-index: 2;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background-color: rgba(16, 16, 20, 0.74);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-    }
-
-    .hero-portrait-badge-kicker {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .hero-portrait-badge-title {
+    .about-highlight-label {
       font-size: 0.875rem;
-      font-weight: 700;
-      color: #F5F5F7;
-      line-height: 1.25;
+      color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     /* ==========================================================================
@@ -2031,12 +2062,13 @@
       }
 
       .hero-section {
-        padding-block: calc(var(--header-height) + 72px) 92px;
+        padding: 0;
       }
 
-      .hero-grid {
+      .about-grid {
         grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-        gap: 52px;
+        gap: 48px;
+        align-items: center;
       }
 
       .section {
@@ -2157,38 +2189,55 @@
       }
     }
 
-    .js-animate .hero-copy>* {
+    @keyframes posterTitleReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, calc(-52% + 22px), 0) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, calc(-52% + var(--hero-parallax, 0px) * 0.22), 0) scale(1);
+      }
+    }
+
+    @keyframes posterFigureReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.06), 0) scale(1);
+      }
+    }
+
+    .js-animate .hero-poster-title {
       opacity: 0;
-      animation: heroFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: posterTitleReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
     }
 
-    .js-animate .hero-copy>*:nth-child(1) {
-      animation-delay: 40ms;
-    }
-
-    .js-animate .hero-copy>*:nth-child(2) {
-      animation-delay: 110ms;
-    }
-
-    .js-animate .hero-copy>*:nth-child(3) {
-      animation-delay: 170ms;
-    }
-
-    .js-animate .hero-copy>*:nth-child(4) {
-      animation-delay: 230ms;
-    }
-
-    .js-animate .hero-copy>*:nth-child(5) {
-      animation-delay: 290ms;
-    }
-
-    .js-animate .hero-copy>*:nth-child(6) {
-      animation-delay: 350ms;
-    }
-
-    .js-animate .hero-portrait-frame {
+    .js-animate .hero-poster-figure {
       opacity: 0;
-      animation: heroFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+      animation: posterFigureReveal 780ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+    }
+
+    .js-animate .hero-corner {
+      opacity: 0;
+      animation: heroFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards;
+    }
+
+    .js-animate .hero-corner-tr {
+      animation-delay: 310ms;
+    }
+
+    .js-animate .hero-corner-bl {
+      animation-delay: 360ms;
+    }
+
+    .js-animate .hero-corner-br {
+      animation-delay: 410ms;
     }
 
     .js-animate [data-reveal] {
@@ -2349,6 +2398,7 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#tentang-saya" class="nav-link">Tentang</a>
         <a href="#blog-wisata" class="nav-link">Blog Wisata</a>
         <a href="#ritest" class="nav-link">RiTest Speedtest</a>
         <a href="#vocaquill" class="nav-link">VocaQuill</a>
@@ -2382,6 +2432,14 @@
 
   <!-- Bottom Tab Bar Mobile -->
   <nav class="mobile-bottom-nav" aria-label="Navigasi seluler">
+    <a href="#tentang-saya" class="bottom-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Tentang</span>
+    </a>
     <a href="#blog-wisata" class="bottom-tab">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2427,66 +2485,101 @@
   </nav>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section id="top" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-            <span>WEB DEVELOPMENT · CYBERSECURITY · NETWORKING</span>
-          </div>
-          <h1 class="hero-title">
-            Andreas Rio
-            <span class="hero-title-accent">Christian</span>
-          </h1>
-          <p class="hero-lead">
-            Saya Andreas Rio Christian, mahasiswa Teknologi Informasi semester 7. Minat dan pengalaman saya berfokus
-            pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif, serta konfigurasi server dan
-            jaringan.
-          </p>
-          <p class="hero-lead hero-lead-last">
-            Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
-            terstruktur rapi, server yang aman dan stabil, serta antarmuka yang ramah bagi semua pengguna.
-          </p>
-          <div class="hero-actions">
-            <a href="#ritest" class="btn btn-primary">
-              <span>Eksplorasi Karya</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="#cv" class="btn btn-outline">Lihat CV</a>
-          </div>
-          <ul class="hero-stats" aria-label="Ringkasan profil">
-            <li class="hero-stat">
-              <strong class="hero-stat-value">04+</strong>
-              <span class="hero-stat-label">Proyek Publik</span>
-            </li>
-            <li class="hero-stat">
-              <strong class="hero-stat-value">Full-Stack</strong>
-              <span class="hero-stat-label">Web &amp; Mobile</span>
-            </li>
-            <li class="hero-stat">
-              <strong class="hero-stat-value">Jakarta, ID</strong>
-              <span class="hero-stat-label">Universitas Darma Persada</span>
-            </li>
-          </ul>
+    <!-- Hero Poster Section -->
+    <section id="top" class="hero-section" aria-label="Poster utama Andreas Rio Christian">
+      <div class="hero-poster-stage">
+        <div class="hero-corner hero-corner-tl" aria-hidden="true">
+          <span>WEB DEV</span>
+          <span>NETWORKING</span>
+          <span>CYBERSECURITY</span>
         </div>
 
-        <div class="hero-portrait-wrap">
-          <div class="hero-portrait-frame">
-            <div class="hero-portrait-card">
-              <!-- PETUNJUK GANTI ASET: Ganti src dengan foto profil resmi Andreas Rio Christian jika memindahkan folder aset -->
-              <img src="gambar/profile-andreas.jpg" alt="Foto profil Andreas Rio Christian" width="246" height="246"
-                fetchpriority="high" class="hero-portrait-img">
-              <div class="hero-portrait-badge">
-                <span class="hero-portrait-badge-kicker">FOKUS UTAMA</span>
-                <strong class="hero-portrait-badge-title">Web, Jaringan &amp; Keamanan</strong>
-              </div>
+        <div class="hero-corner hero-corner-tr" aria-hidden="true">
+          <span>TEKNOLOGI INFORMASI</span>
+          <span>UNIVERSITAS</span>
+          <span>DARMA PERSADA</span>
+        </div>
+
+        <h1 class="hero-poster-title">
+          <span>ANDREAS</span>
+          <span>RIO</span>
+        </h1>
+
+        <div class="hero-poster-figure">
+          <div class="hero-poster-portrait">
+            <!-- PETUNJUK GANTI ASET: Ganti src dengan foto profil cutout resmi Andreas Rio Christian jika memindahkan folder aset -->
+            <img src="gambar/profile-andreas-cutout.png" alt="Potret editorial Andreas Rio Christian" width="984" height="984"
+              fetchpriority="high" class="hero-poster-img">
+          </div>
+        </div>
+
+        <div class="hero-corner hero-corner-bl">
+          <div class="hero-corner-text" aria-hidden="true">
+            <span>KODE BERSIH</span><br>
+            <span>SERVER AMAN</span><br>
+            <span>UI RESPONSIF</span>
+          </div>
+          <a href="#tentang-saya" class="hero-poster-cta">
+            <span>Tentang Saya</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-corner hero-corner-br" aria-hidden="true">
+          <span>JAKARTA, ID</span>
+          <span>PORTOFOLIO</span>
+          <span>2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 00: Tentang Saya -->
+    <section id="tentang-saya" class="section section-about" aria-labelledby="heading-about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-index">00 / Tentang Saya</span>
+            <h2 id="heading-about" class="section-title">Andreas Rio Christian</h2>
+            <p class="about-lead">
+              Saya Andreas Rio Christian, mahasiswa Teknologi Informasi semester 7. Minat dan pengalaman saya berfokus
+              pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif, serta konfigurasi server dan
+              jaringan.
+            </p>
+            <p class="about-lead about-lead-last">
+              Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
+              terstruktur rapi, server yang aman dan stabil, serta antarmuka yang ramah bagi semua pengguna.
+            </p>
+            <div class="about-actions">
+              <a href="#ritest" class="btn btn-primary">
+                <span>Eksplorasi Karya</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#cv" class="btn btn-outline">Lihat CV</a>
             </div>
           </div>
+
+          <ul class="about-highlights" aria-label="Ringkasan profil">
+            <li class="about-highlight-item">
+              <strong class="about-highlight-value">04+ Proyek Publik</strong>
+              <span class="about-highlight-label">Web, aplikasi mobile lintas platform, dan riset NLP</span>
+            </li>
+            <li class="about-highlight-item">
+              <strong class="about-highlight-value">Full-Stack &amp; Jaringan</strong>
+              <span class="about-highlight-label">Pengembangan web, antarmuka responsif, dan konfigurasi server</span>
+            </li>
+            <li class="about-highlight-item">
+              <strong class="about-highlight-value">Jakarta, Indonesia</strong>
+              <span class="about-highlight-label">Teknologi Informasi, Universitas Darma Persada</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -3293,6 +3386,7 @@
       const backToTopBtn = document.getElementById('back-to-top');
       const mobileBottomNav = document.querySelector('.mobile-bottom-nav');
       const siteFooter = document.querySelector('.site-footer');
+      const heroSection = document.getElementById('top');
 
       function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -3322,6 +3416,11 @@
         if (backToTopBtn) {
           backToTopBtn.hidden = scrollTop < 380;
         }
+        if (heroSection && !prefersReducedMotion) {
+          const parallax = Math.min(Math.max(window.scrollY, 0), 560);
+          heroSection.style.setProperty('--hero-parallax', `${parallax.toFixed(1)}px`);
+        }
+
         if (siteFooter) {
           const footerRect = siteFooter.getBoundingClientRect();
           const touchingFooter = footerRect.top <= window.innerHeight - 12;
@@ -3366,7 +3465,7 @@
       }
 
       const revealTargets = document.querySelectorAll(
-        '.section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
+        '.about-copy, .about-highlights, .section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
       );
       revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
 
