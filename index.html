@@ -477,19 +477,53 @@
     }
 
     /* ==========================================================================
-       Hero Section
+       Hero Section (High-End Editorial Tech)
        ========================================================================== */
+    @keyframes eyebrowPulse {
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 var(--accent-glow);
+      }
+
+      50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 6px transparent;
+      }
+    }
+
     .hero-section {
       position: relative;
+      overflow: hidden;
       padding-block: calc(var(--header-height) + 64px) 84px;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, #F4F6F8 0%, #ECEFF2 100%);
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(23, 25, 28, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 25, 28, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
     }
 
     [data-theme="dark"] .hero-section {
       background:
         radial-gradient(circle at 86% 18%, rgba(212, 21, 20, 0.14) 0%, transparent 44%),
         #0A0A0A;
+    }
+
+    [data-theme="dark"] .hero-section::before {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     }
 
     @media (max-width: 1023px) {
@@ -526,10 +560,39 @@
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
+      gap: 44px;
       align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      line-height: 1.25;
+      max-width: 100%;
+    }
+
+    .hero-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+      animation: eyebrowPulse 2.2s ease-in-out infinite;
     }
 
     .hero-title {
@@ -561,6 +624,45 @@
       margin-bottom: 0;
     }
 
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      margin: 32px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 36px;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
     .hero-portrait-wrap {
       display: flex;
       justify-content: center;
@@ -568,8 +670,8 @@
 
     .hero-portrait-frame {
       position: relative;
-      width: min(300px, 100%);
-      aspect-ratio: 1 / 1;
+      width: min(340px, 100%);
+      aspect-ratio: 4 / 5;
     }
 
     .hero-portrait-card {
@@ -584,6 +686,18 @@
       transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 240ms ease;
     }
 
+    .hero-portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+          rgba(10, 10, 10, 0.72) 0%,
+          rgba(10, 10, 10, 0.22) 34%,
+          transparent 62%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .hero-portrait-frame:hover .hero-portrait-card {
       transform: translateY(-4px);
       border-color: var(--accent);
@@ -595,6 +709,40 @@
       height: 100%;
       object-fit: cover;
       object-position: center top;
+    }
+
+    .hero-portrait-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      max-width: calc(100% - 28px);
+      z-index: 2;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background-color: rgba(16, 16, 20, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-portrait-badge-kicker {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .hero-portrait-badge-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #F5F5F7;
+      line-height: 1.25;
     }
 
     /* ==========================================================================
@@ -2030,6 +2178,14 @@
       animation-delay: 230ms;
     }
 
+    .js-animate .hero-copy>*:nth-child(5) {
+      animation-delay: 290ms;
+    }
+
+    .js-animate .hero-copy>*:nth-child(6) {
+      animation-delay: 350ms;
+    }
+
     .js-animate .hero-portrait-frame {
       opacity: 0;
       animation: heroFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
@@ -2275,6 +2431,10 @@
     <section id="top" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>WEB DEVELOPMENT · CYBERSECURITY · NETWORKING</span>
+          </div>
           <h1 class="hero-title">
             Andreas Rio
             <span class="hero-title-accent">Christian</span>
@@ -2288,6 +2448,31 @@
             Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
             terstruktur rapi, server yang aman dan stabil, serta antarmuka yang ramah bagi semua pengguna.
           </p>
+          <div class="hero-actions">
+            <a href="#ritest" class="btn btn-primary">
+              <span>Eksplorasi Karya</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#cv" class="btn btn-outline">Lihat CV</a>
+          </div>
+          <ul class="hero-stats" aria-label="Ringkasan profil">
+            <li class="hero-stat">
+              <strong class="hero-stat-value">04+</strong>
+              <span class="hero-stat-label">Proyek Publik</span>
+            </li>
+            <li class="hero-stat">
+              <strong class="hero-stat-value">Full-Stack</strong>
+              <span class="hero-stat-label">Web &amp; Mobile</span>
+            </li>
+            <li class="hero-stat">
+              <strong class="hero-stat-value">Jakarta, ID</strong>
+              <span class="hero-stat-label">Universitas Darma Persada</span>
+            </li>
+          </ul>
         </div>
 
         <div class="hero-portrait-wrap">
@@ -2296,6 +2481,10 @@
               <!-- PETUNJUK GANTI ASET: Ganti src dengan foto profil resmi Andreas Rio Christian jika memindahkan folder aset -->
               <img src="gambar/profile-andreas.jpg" alt="Foto profil Andreas Rio Christian" width="246" height="246"
                 fetchpriority="high" class="hero-portrait-img">
+              <div class="hero-portrait-badge">
+                <span class="hero-portrait-badge-kicker">FOKUS UTAMA</span>
+                <strong class="hero-portrait-badge-title">Web, Jaringan &amp; Keamanan</strong>
+              </div>
             </div>
           </div>
         </div>
