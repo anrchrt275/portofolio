@@ -1,22 +1,70 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andreas Rio Christian | Portofolio</title>
+  <title>Andreas Rio Christian — Web Developer</title>
   <meta name="google-site-verification" content="ZFMD1uPWWFw3E7WvxEju4aMG8A3A588gqEVpJLsyjKg" />
   <meta name="description"
-    content="Halaman preview dan showcase portofolio Andreas Rio Christian (anrchrt275): Blog Wisata, Aplikasi Pengujian Kualitas Jaringan RiTest, serta Profil dan Proyek GitHub.">
+    content="Portofolio Andreas Rio Christian (anrchrt275), mahasiswa Teknologi Informasi tingkat akhir: pengembangan web, RiTest Speedtest, riset NLP MSCI, VocaQuill, dan proyek GitHub.">
   <link rel="canonical" href="https://portofolio-gamma-six-53.vercel.app/" />
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Andreas Rio Christian">
+  <meta property="og:url" content="https://portofolio-gamma-six-53.vercel.app/">
+  <meta property="og:title" content="Andreas Rio Christian — Web Developer">
+  <meta property="og:description"
+    content="Portofolio Andreas Rio Christian (anrchrt275): pengembangan web, antarmuka responsif, RiTest Speedtest, riset NLP MSCI, VocaQuill, dan proyek GitHub.">
+  <meta property="og:image" content="https://portofolio-gamma-six-53.vercel.app/gambar/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portofolio Andreas Rio Christian — Web Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Andreas Rio Christian — Web Developer">
+  <meta name="twitter:description"
+    content="Portofolio Andreas Rio Christian (anrchrt275): pengembangan web, RiTest Speedtest, riset NLP MSCI, VocaQuill, dan proyek GitHub.">
+  <meta name="twitter:image" content="https://portofolio-gamma-six-53.vercel.app/gambar/og-cover.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Andreas Rio Christian",
+      "alternateName": "anrchrt275",
+      "jobTitle": "Web Developer",
+      "url": "https://portofolio-gamma-six-53.vercel.app/",
+      "image": "https://portofolio-gamma-six-53.vercel.app/gambar/profile-andreas-cutout.png",
+      "email": "mailto:riochristian36@gmail.com",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universitas Darma Persada"
+      },
+      "sameAs": [
+        "https://github.com/anrchrt275/",
+        "https://www.instagram.com/anrchrt_/",
+        "https://www.youtube.com/@anrchrt_",
+        "https://andreas278.blogspot.com"
+      ]
+    }
+  </script>
   <link rel="icon" type="image/png" href="gambar/favicon.png">
   <link rel="apple-touch-icon" href="gambar/favicon.png">
   <script>
-    if (localStorage.getItem('porto-theme') === 'light') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem('porto-theme');
+      } catch (e) {
+        saved = null;
+      }
+      var preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (preferDark ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,8 +156,6 @@
       font-size: 1rem;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      -webkit-user-select: none;
-      user-select: none;
     }
 
     img {
@@ -281,9 +327,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: calc((1 - var(--nav-shrink, 0)) * 12px);
-      min-height: calc(58px - var(--nav-shrink, 0) * 10px);
-      padding-inline: calc(20px - var(--nav-shrink, 0) * 14px) calc(8px - var(--nav-shrink, 0) * 2px);
+      gap: 12px;
+      min-height: calc(58px - var(--nav-shrink, 0) * 8px);
+      padding-inline: 22px 8px;
     }
 
     .brand {
@@ -295,22 +341,9 @@
       color: var(--ink);
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: calc(1.3rem - var(--nav-shrink, 0) * 0.14rem);
-      letter-spacing: -0.01em;
+      font-size: calc(1.25rem - var(--nav-shrink, 0) * 0.1rem);
+      letter-spacing: -0.015em;
       transition: color 180ms ease, transform 180ms ease;
-    }
-
-    @media (min-width: 1024px) {
-      .brand {
-        max-width: calc((1 - var(--nav-shrink, 0)) * 180px);
-        overflow: hidden;
-        opacity: calc(1 - var(--nav-shrink, 0));
-        transform: translateX(calc(var(--nav-shrink, 0) * -10px));
-      }
-
-      .brand.is-hidden {
-        pointer-events: none;
-      }
     }
 
     .brand:hover {
@@ -367,18 +400,14 @@
       transform: translateY(-1px);
     }
 
-    .nav-link:hover::after {
+    .nav-link:not(.is-active):hover::after {
       transform: scaleX(1);
     }
 
     .nav-link.is-active {
       background-color: var(--surface);
-      color: var(--accent);
+      color: var(--accent-text);
       box-shadow: var(--shadow-sm);
-    }
-
-    .nav-link.is-active::after {
-      transform: scaleX(1);
     }
 
     .header-actions {
@@ -420,10 +449,6 @@
       display: block;
     }
 
-    .header-actions .btn-outline {
-      display: none;
-    }
-
     /* Mobile Bottom Tab Bar */
     .mobile-bottom-nav {
       position: fixed;
@@ -432,8 +457,8 @@
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 120;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 2px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
       padding: 6px;
       border-radius: 999px;
       background-color: var(--glass-bg-scrolled);
@@ -457,13 +482,13 @@
       gap: 3px;
       min-width: 0;
       min-height: 48px;
-      padding: 6px 2px;
+      padding: 6px 4px;
       border-radius: 999px;
       color: var(--ink-muted);
       text-decoration: none;
-      font-size: clamp(0.5625rem, 2.3vw, 0.7rem);
+      font-size: max(11px, 0.72rem);
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       transition: background-color 180ms ease, color 180ms ease, transform 160ms ease;
@@ -485,15 +510,14 @@
     }
 
     /* ==========================================================================
-       Hero Poster Section (Solid Luxury Editorial + Clean Portrait Cutout)
+       Hero Poster Section (Grid Editorial + Controlled <=20% Portrait Overlap)
        ========================================================================== */
     .hero-section {
       position: relative;
       overflow: hidden;
-      min-height: 100svh;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
+      min-height: min(100svh, 860px);
+      display: grid;
+      place-items: stretch;
       padding: 0;
       border-bottom: 1px solid var(--border);
       background-color: var(--bg-alt);
@@ -504,31 +528,40 @@
       position: relative;
       width: 100%;
       max-width: 1360px;
-      min-height: 100svh;
+      min-height: min(100svh, 860px);
       margin-inline: auto;
-      padding: calc(var(--header-height) + 34px) 24px 0;
+      padding: calc(var(--header-height) + 40px) 24px 0;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      align-items: end;
+      row-gap: 10px;
+    }
+
+    .hero-cta-row {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: center;
+      gap: 10px;
     }
 
     .hero-poster-title {
-      position: absolute;
-      inset: 48% 0 auto 0;
-      transform: translate3d(0, calc(-52% + var(--hero-parallax, 0px) * 0.22), 0);
+      position: relative;
       z-index: 1;
       margin: 0;
       text-align: center;
       font-family: var(--font-display);
-      font-size: clamp(3.9rem, 15.2vw, 13.5rem);
+      font-size: clamp(3rem, 10.5vw, 8.75rem);
       font-weight: 700;
-      line-height: 0.84;
+      line-height: 0.88;
       letter-spacing: -0.045em;
       text-transform: uppercase;
       color: var(--accent);
       pointer-events: none;
       user-select: none;
+      align-self: end;
+      transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.14), 0);
       will-change: transform;
     }
 
@@ -539,24 +572,14 @@
     .hero-poster-figure {
       position: relative;
       z-index: 2;
-      width: min(440px, 86vw);
-      margin-top: auto;
+      width: min(320px, 74vw);
+      margin-top: clamp(-22px, -1.5vw, -8px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.06), 0);
+      align-self: end;
+      transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.05), 0);
       will-change: transform;
-    }
-
-    @keyframes posterFloat {
-      0%,
-      100% {
-        transform: translate3d(0, 0, 0);
-      }
-
-      50% {
-        transform: translate3d(0, -7px, 0);
-      }
     }
 
     .hero-poster-portrait {
@@ -566,18 +589,17 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: posterFloat 5.8s ease-in-out infinite;
     }
 
     .hero-poster-img {
       width: 100%;
       height: auto;
       display: block;
-      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .hero-poster-figure:hover .hero-poster-img {
-      transform: scale(1.025);
+      transform: scale(1.02);
     }
 
     .hero-corner {
@@ -596,26 +618,26 @@
     }
 
     .hero-corner-tl {
-      top: calc(var(--header-height) + 38px);
+      top: calc(var(--header-height) + 34px);
       left: 28px;
       text-align: left;
     }
 
     .hero-corner-tr {
-      top: calc(var(--header-height) + 38px);
+      top: calc(var(--header-height) + 34px);
       right: 28px;
       text-align: right;
     }
 
     .hero-corner-bl {
       left: 28px;
-      bottom: 34px;
+      bottom: 28px;
       align-items: flex-start;
     }
 
     .hero-corner-br {
       right: 28px;
-      bottom: 34px;
+      bottom: 28px;
       text-align: right;
     }
 
@@ -649,12 +671,12 @@
 
       .hero-section,
       .hero-poster-stage {
-        min-height: clamp(500px, 76svh, 740px);
+        min-height: min(100svh, 760px);
       }
 
       .hero-poster-stage {
-        padding-top: 64px;
-        padding-bottom: 0;
+        padding: 68px 20px 0;
+        row-gap: 12px;
       }
 
       .hero-corner-tl,
@@ -665,32 +687,26 @@
       }
 
       .hero-poster-title {
-        top: 42%;
-        font-size: clamp(3.5rem, 18.5vw, 8.5rem);
+        font-size: clamp(2.85rem, 15vw, 6.4rem);
       }
 
       .hero-poster-figure {
-        width: min(400px, 88vw);
+        width: min(280px, 72vw);
+        margin-top: clamp(-14px, -2vw, -6px);
       }
     }
 
     /* ==========================================================================
-       Section 00: Tentang Saya
+       Section 01: Tentang Saya
        ========================================================================== */
     .section-about {
       background-color: var(--bg);
     }
 
-    .section-about .section-index {
-      margin-bottom: 28px;
-    }
-
     .about-copy {
       max-width: 72ch;
-      margin-inline: auto;
-      text-align: justify;
-      text-justify: inter-word;
-      hyphens: auto;
+      margin-inline: 0;
+      text-align: left;
     }
 
     .about-lead {
@@ -721,6 +737,11 @@
       margin-bottom: 36px;
     }
 
+    .section-header > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .section-index {
       display: inline-block;
       margin-bottom: 10px;
@@ -740,6 +761,7 @@
       line-height: 1.18;
       letter-spacing: -0.015em;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .section-subtitle {
@@ -755,14 +777,26 @@
       background-color: var(--bg-alt);
     }
 
+    .travel-compact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .travel-compact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     .travel-banner {
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
-      margin-bottom: 28px;
-      min-height: 300px;
+      margin-bottom: 24px;
+      min-height: 220px;
       display: flex;
       align-items: flex-end;
     }
@@ -810,18 +844,6 @@
       margin: 0;
       font-size: 1.0625rem;
       color: rgba(245, 245, 247, 0.88);
-    }
-
-    .travel-articles {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .travel-secondary-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
     }
 
     .article-card {
@@ -904,7 +926,49 @@
        Bagian 2: RiTest Speedtest
        ========================================================================== */
     .section-ritest {
+      background-color: var(--bg-alt);
+    }
+
+    .project-spec {
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-spec > div {
+      padding: 10px 12px;
       background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .project-spec dt {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+
+    .project-spec dd {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .project-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .ritest-top-grid {
@@ -912,6 +976,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       margin-bottom: 24px;
+      align-items: start;
     }
 
     .ritest-card {
@@ -987,7 +1052,7 @@
 
     .metric-list,
     .telemetry-grid {
-      margin: auto 0 0;
+      margin: 4px 0 0;
       padding-top: 4px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
@@ -1098,200 +1163,15 @@
       gap: 14px;
     }
 
-    .matrix-summary-pill {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      align-self: flex-start;
-    }
-
-    .matrix-summary-pill strong {
-      color: var(--accent-text);
-    }
-
-    .matrix-bottom {
-      padding: 22px 24px;
-      background-color: var(--bg);
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-tab {
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background-color: var(--surface);
-      color: var(--ink-secondary);
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .filter-tab:hover {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .filter-tab:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .filter-tab.is-active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-      box-shadow: 0 4px 12px var(--accent-glow);
-    }
-
-    .filter-tab.is-active:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--on-accent);
-    }
-
-    .server-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-      gap: 10px;
-    }
-
-    @keyframes itemFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .server-item.is-filtering {
-      animation: itemFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .server-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background-color: var(--surface);
-      transition: border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
-    }
-
-    .server-item:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .server-item[hidden] {
-      display: none;
-    }
-
-    .server-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .server-info strong {
-      font-size: 0.9375rem;
-      color: var(--ink);
-    }
-
-    .server-info span {
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-    }
-
-    .server-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .server-ping {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.875rem;
-      color: var(--ink);
-    }
-
-    .status-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .status-warn {
-      background-color: #fee2e2;
-      color: #991b1b;
-    }
-
-    .status-good {
-      background-color: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .status-prime {
-      background-color: #d1fae5;
-      color: #065f46;
-    }
-
-    .status-neutral {
-      background-color: var(--surface-tint);
-      color: var(--ink-secondary);
-    }
-
-    [data-theme="dark"] .status-warn {
-      background-color: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-    }
-
-    [data-theme="dark"] .status-good {
-      background-color: rgba(56, 189, 248, 0.16);
-      color: #bae6fd;
-    }
-
-    [data-theme="dark"] .status-prime {
-      background-color: rgba(16, 185, 129, 0.16);
-      color: #a7f3d0;
-    }
-
     /* ==========================================================================
        Bagian 4: GitHub & Proyek
        ========================================================================== */
-    .section-github {
+    .section-research {
       background-color: var(--bg);
+    }
+
+    .section-github {
+      background-color: var(--bg-alt);
     }
 
     .github-profile-card {
@@ -1486,27 +1366,14 @@
       font-size: 0.9375rem;
     }
 
-    .repo-structure {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-    }
-
-    .structure-label {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .repo-structure code {
+    .project-spec code {
       font-family: var(--font-mono);
-      padding: 2px 7px;
+      padding: 1px 6px;
       background-color: var(--surface-tint);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--ink);
+      font-size: 0.8125rem;
       overflow-wrap: anywhere;
     }
 
@@ -1528,7 +1395,7 @@
        Bagian 3: Aplikasi Web VocaQuill
        ========================================================================== */
     .section-vocaquill {
-      background-color: var(--bg-alt);
+      background-color: var(--bg);
     }
 
     .vocaquill-card {
@@ -1587,6 +1454,80 @@
        ========================================================================== */
     .section-cv {
       background-color: var(--bg-alt);
+    }
+
+    /* ==========================================================================
+       Bagian 07: Kontak
+       ========================================================================== */
+    .section-contact {
+      background-color: var(--bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 200ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md), 0 0 24px var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .contact-card-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .contact-card-value {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .contact-card-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .cv-card {
@@ -1670,15 +1611,18 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 24px var(--accent-soft);
       overflow: hidden;
       pointer-events: none;
+      visibility: hidden;
       opacity: 0;
       transform: translate(-50%, -18px) scale(0.95);
-      transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
     }
 
     .toast.is-visible {
       pointer-events: auto;
+      visibility: visible;
       opacity: 1;
       transform: translate(-50%, 0) scale(1);
+      transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
 
     .toast-icon {
@@ -1814,34 +1758,32 @@
     }
 
     /* ==========================================================================
-       Lightbox Modal
+       Lightbox Modal (Native <dialog>)
        ========================================================================== */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      width: min(960px, calc(100vw - 32px));
+      max-width: none;
+      max-height: 92dvh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      overflow: visible;
     }
 
-    .lightbox[hidden] {
+    .lightbox:not([open]) {
       display: none;
     }
 
-    .lightbox-backdrop {
-      position: absolute;
-      inset: 0;
+    .lightbox::backdrop {
       background-color: rgba(9, 9, 11, 0.84);
       backdrop-filter: blur(4px);
     }
 
     .lightbox-dialog {
       position: relative;
-      z-index: 2;
       width: 100%;
-      max-width: 960px;
       max-height: 92dvh;
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
@@ -1941,15 +1883,11 @@
       }
 
       .travel-banner {
-        min-height: 360px;
+        min-height: 260px;
       }
 
       .travel-banner-content {
-        padding: 36px;
-      }
-
-      .travel-secondary-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 32px;
       }
 
       .ritest-top-grid {
@@ -1968,12 +1906,25 @@
     }
 
     @media (min-width: 1024px) {
-      .desktop-nav {
-        display: flex;
+      .site-header {
+        width: fit-content;
+        max-width: calc(100% - 24px);
       }
 
-      .header-actions .btn-outline {
-        display: inline-flex;
+      .header-inner {
+        justify-content: center;
+        gap: 10px;
+        min-height: calc(54px - var(--nav-shrink, 0) * 6px);
+        padding-inline: 8px;
+      }
+
+      .brand {
+        display: none;
+      }
+
+      .desktop-nav {
+        display: flex;
+        margin-left: 0;
       }
 
       .mobile-bottom-nav {
@@ -1986,7 +1937,7 @@
       }
 
       .header-actions {
-        margin-left: 10px;
+        margin-left: 0;
       }
 
       .hero-section {
@@ -2000,21 +1951,6 @@
       .section-header {
         flex-direction: row;
         align-items: flex-end;
-      }
-
-      .article-featured {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      }
-
-      .article-featured .article-media {
-        aspect-ratio: auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        max-height: 360px;
-        border-bottom: 0;
-        border-right: 1px solid var(--border);
       }
 
       .matrix-top {
@@ -2036,7 +1972,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        max-height: 400px;
         border-bottom: 0;
         border-right: 1px solid var(--border);
       }
@@ -2064,7 +1999,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        max-height: 380px;
         border-bottom: 0;
         border-right: 1px solid var(--border);
       }
@@ -2078,7 +2012,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        max-height: 320px;
         border-bottom: 0;
         border-right: 1px solid var(--border);
       }
@@ -2114,35 +2047,18 @@
     @keyframes posterTitleReveal {
       from {
         opacity: 0;
-        transform: translate3d(0, calc(-52% + 22px), 0) scale(0.96);
+        transform: translate3d(0, 18px, 0) scale(0.97);
       }
 
       to {
         opacity: 1;
-        transform: translate3d(0, calc(-52% + var(--hero-parallax, 0px) * 0.22), 0) scale(1);
-      }
-    }
-
-    @keyframes posterFigureReveal {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 28px, 0) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.06), 0) scale(1);
+        transform: translate3d(0, calc(var(--hero-parallax, 0px) * 0.14), 0) scale(1);
       }
     }
 
     .js-animate .hero-poster-title {
       opacity: 0;
-      animation: posterTitleReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
-    }
-
-    .js-animate .hero-poster-figure {
-      opacity: 0;
-      animation: posterFigureReveal 780ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+      animation: posterTitleReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
     }
 
     .js-animate .hero-corner {
@@ -2163,18 +2079,15 @@
     }
 
     .js-animate [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 220ms ease;
     }
 
-    .js-animate [data-reveal].is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .js-animate [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
     }
 
     @media (min-width: 640px) {
-      .js-animate .travel-secondary-grid .article-card:nth-child(2),
       .js-animate .ritest-top-grid .ritest-card:nth-child(2),
       .js-animate .repo-grid .repo-card:nth-child(2) {
         transition-delay: 90ms;
@@ -2217,39 +2130,7 @@
       transform: scale(1.02);
     }
 
-    .cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      box-shadow: 0 0 0 1.5px var(--bg), 0 0 8px var(--accent-glow);
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
-      transition: opacity 160ms ease, transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
-    }
-
-    .cursor-dot.is-visible {
-      opacity: 1;
-    }
-
-    .cursor-dot.is-hovering {
-      background-color: var(--accent-hover);
-      box-shadow: 0 0 0 1.5px var(--bg), 0 0 10px var(--accent-glow);
-    }
-
-    @media (hover: none),
-    (pointer: coarse) {
-      .cursor-dot {
-        display: none;
-      }
-    }
-
-    .lightbox:not([hidden]) .lightbox-dialog {
+    .lightbox[open] .lightbox-dialog {
       animation: modalZoomIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -2321,11 +2202,13 @@
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <a href="#tentang-saya" class="nav-link">Tentang</a>
-        <a href="#blog-wisata" class="nav-link">Blog Wisata</a>
-        <a href="#ritest" class="nav-link">RiTest Speedtest</a>
+        <a href="#ritest" class="nav-link">RiTest</a>
+        <a href="#riset" class="nav-link">Riset</a>
+        <a href="#github-proyek" class="nav-link">GitHub</a>
         <a href="#vocaquill" class="nav-link">VocaQuill</a>
-        <a href="#github-proyek" class="nav-link">GitHub &amp; Proyek</a>
         <a href="#cv" class="nav-link">CV</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+        <a href="#blog-wisata" class="nav-link">Wisata</a>
       </nav>
 
       <div class="header-actions">
@@ -2362,37 +2245,13 @@
       </svg>
       <span>Tentang</span>
     </a>
-    <a href="#blog-wisata" class="bottom-tab">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 17l6-6 4 4 8-8"></path>
-        <path d="M17 7h4v4"></path>
-      </svg>
-      <span>Wisata</span>
-    </a>
     <a href="#ritest" class="bottom-tab">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 14l4-4"></path>
-        <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
-      </svg>
-      <span>RiTest</span>
-    </a>
-    <a href="#vocaquill" class="bottom-tab">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      </svg>
-      <span>VocaQuill</span>
-    </a>
-    <a href="#github-proyek" class="bottom-tab">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="16 18 22 12 16 6"></polyline>
         <polyline points="8 6 2 12 8 18"></polyline>
       </svg>
-      <span>GitHub</span>
+      <span>Proyek</span>
     </a>
     <a href="#cv" class="bottom-tab">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2404,6 +2263,14 @@
       </svg>
       <span>CV</span>
     </a>
+    <a href="#kontak" class="bottom-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+      <span>Kontak</span>
+    </a>
   </nav>
 
   <main id="main-content">
@@ -2413,7 +2280,7 @@
         <div class="hero-corner hero-corner-tl" aria-hidden="true">
           <span>WEB DEV</span>
           <span>NETWORKING</span>
-          <span>CYBERSECURITY</span>
+          <span>INFRASTRUKTUR</span>
         </div>
 
         <div class="hero-corner hero-corner-tr" aria-hidden="true">
@@ -2449,15 +2316,21 @@
       </div>
     </section>
 
-    <!-- Bagian 00: Tentang Saya -->
-    <section id="tentang-saya" class="section section-about" aria-label="Tentang Saya">
+    <!-- Bagian 01: Tentang Saya -->
+    <section id="tentang-saya" class="section section-about" aria-labelledby="heading-about">
       <div class="container">
-        <span class="section-index">00 / Tentang Saya</span>
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Tentang Saya</span>
+            <h2 id="heading-about" class="section-title">Tentang Saya</h2>
+          </div>
+        </div>
         <div class="about-copy">
+          <!-- TODO: Tambahkan status ketersediaan (magang / full-time / freelance) jika sudah ditentukan -->
           <p class="about-lead">
-            Saya Andreas Rio Christian, mahasiswa Teknologi Informasi semester 7. Minat dan pengalaman saya berfokus
-            pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif, serta konfigurasi server dan
-            jaringan.
+            Saya Andreas Rio Christian, mahasiswa Teknologi Informasi tingkat akhir di Universitas Darma Persada. Minat
+            dan pengalaman saya berfokus pada pengembangan aplikasi web, perancangan antarmuka pengguna yang responsif,
+            konfigurasi server dan jaringan, serta memiliki minat pada keamanan siber.
           </p>
           <p class="about-lead about-lead-last">
             Bagi saya, sistem cerdas dan teknologi yang baik selalu dibangun di atas fondasi yang kokoh: kode yang
@@ -2467,132 +2340,24 @@
       </div>
     </section>
 
-    <!-- Bagian 1: Preview Blog Wisata -->
-    <section id="blog-wisata" class="section section-travel" aria-labelledby="heading-travel">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">01 / Blog Wisata</span>
-            <h2 id="heading-travel" class="section-title">Pratinjau Blog Wisata Nusantara</h2>
-            <p class="section-subtitle">
-              Kumpulan catatan destinasi alam Indonesia di Blogspot, mulai dari gugusan pulau Papua Barat hingga senja
-              di pesisir selatan Jawa dan Lombok.
-            </p>
-          </div>
-          <a href="https://andreas278.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Kunjungi andreas278.blogspot.com
-          </a>
-        </div>
-
-        <!-- Banner / Hero Wisata -->
-        <div class="travel-banner">
-          <!-- PETUNJUK GANTI ASET: Ganti atribut src dengan path gambar banner wisata asli Anda jika memindahkan folder aset -->
-          <img src="gambar/Blog Wisata andreas278.blogspot.com/6bed1cdf-61bd-4aeb-a81a-a602473b4f96.jfif"
-            alt="Banner Travel dengan pemandangan gugusan pulau dan teluk berpasir putih saat senja dengan dua pendaki di puncak bukit"
-            width="1200" height="520" fetchpriority="high" class="travel-banner-img">
-          <div class="travel-banner-scrim" aria-hidden="true"></div>
-          <div class="travel-banner-content">
-            <h3 class="travel-banner-title">Travel</h3>
-            <p class="travel-banner-subtitle">Ikuti Keseruan Menjelajahi Wisata Alam</p>
-          </div>
-        </div>
-
-        <!-- Kartu Preview Artikel Wisata -->
-        <div class="travel-articles">
-          <!-- Artikel 1: Featured Wide Card -->
-          <article class="article-card article-featured">
-            <div class="article-media">
-              <button type="button" class="media-trigger js-lightbox-trigger"
-                data-img="gambar/Blog Wisata andreas278.blogspot.com/47a5975f-3577-4415-9350-01b294383a73.png"
-                data-title="KEINDAHAN PESONA RAJA AMPAT YANG BIKIN MATA TAK BERKEDIP"
-                data-caption="Kamis, 29 Agustus 2019. Raja Ampat, salah satu destinasi wisata bawah laut terbaik di Indonesia termasuk gugusan pulau Pianemo."
-                data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
-                aria-label="Perbesar pratinjau artikel Raja Ampat">
-                <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Raja Ampat asli -->
-                <img src="gambar/Blog Wisata andreas278.blogspot.com/47a5975f-3577-4415-9350-01b294383a73.png"
-                  alt="Pratinjau artikel Raja Ampat beserta foto gugusan pulau Pianemo" width="640" height="480"
-                  loading="lazy" class="article-img">
-              </button>
-            </div>
-            <div class="article-body">
-              <time datetime="2019-08-29" class="article-date">Kamis, 29 Agustus 2019</time>
-              <h3 class="article-title">KEINDAHAN PESONA RAJA AMPAT YANG BIKIN MATA TAK BERKEDIP</h3>
-              <p class="article-excerpt">
-                Kepulauan kecil di Papua Barat dengan banyak gugusan pulau termasuk Pianemo. Catatan perjalanan
-                menyoroti: "Raja Ampat, salah satu destinasi wisata bawah laut terbaik di Indonesia".
-              </p>
-            </div>
-          </article>
-
-          <!-- Artikel 2 & 3: Paired Cards -->
-          <div class="travel-secondary-grid">
-            <article class="article-card">
-              <div class="article-media">
-                <button type="button" class="media-trigger js-lightbox-trigger"
-                  data-img="gambar/Blog Wisata andreas278.blogspot.com/d58d520f-0ae3-459c-9920-3d77e0e06496.png"
-                  data-title="KEINDAHAN SUNSET DI PANTAI PARANGTRITIS"
-                  data-caption="Rabu, 28 Agustus 2019. Senja di pantai Parangtritis, sekitar 27 km dari pusat Kota Jogja dengan pengalaman naik bendi sore hari."
-                  data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
-                  aria-label="Perbesar pratinjau artikel Pantai Parangtritis">
-                  <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Pantai Parangtritis asli -->
-                  <img src="gambar/Blog Wisata andreas278.blogspot.com/d58d520f-0ae3-459c-9920-3d77e0e06496.png"
-                    alt="Pratinjau artikel Sunset di Pantai Parangtritis dengan foto bendi saat senja" width="600"
-                    height="450" loading="lazy" class="article-img">
-                </button>
-              </div>
-              <div class="article-body">
-                <time datetime="2019-08-28" class="article-date">Rabu, 28 Agustus 2019</time>
-                <h3 class="article-title">KEINDAHAN SUNSET DI PANTAI PARANGTRITIS</h3>
-                <p class="article-excerpt">
-                  Berjarak sekitar 27 km dari pusat Kota Jogja, terkenal dengan pemandangan sunset yang romantis dan
-                  pengalaman naik bendi menyusuri "Senja di pantai Parangtritis".
-                </p>
-              </div>
-            </article>
-
-            <article class="article-card">
-              <div class="article-media">
-                <button type="button" class="media-trigger js-lightbox-trigger"
-                  data-img="gambar/Blog Wisata andreas278.blogspot.com/0bc28f59-cbd5-466d-9d31-e8b04eaeac7b.png"
-                  data-title="KEINDAHAN PANTAI SENGGIGI"
-                  data-caption="Selasa, 27 Agustus 2019. Destinasi wisata di Pulau Lombok, Nusa Tenggara Barat (±30 km di utara Kota Ampenan)."
-                  data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
-                  aria-label="Perbesar pratinjau artikel Pantai Senggigi">
-                  <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Pantai Senggigi asli -->
-                  <img src="gambar/Blog Wisata andreas278.blogspot.com/0bc28f59-cbd5-466d-9d31-e8b04eaeac7b.png"
-                    alt="Pratinjau artikel Keindahan Pantai Senggigi Lombok" width="600" height="380" loading="lazy"
-                    class="article-img">
-                </button>
-              </div>
-              <div class="article-body">
-                <time datetime="2019-08-27" class="article-date">Selasa, 27 Agustus 2019</time>
-                <h3 class="article-title">KEINDAHAN PANTAI SENGGIGI</h3>
-                <p class="article-excerpt">
-                  Salah satu lokasi wisata ternama di Pulau Lombok, Nusa Tenggara Barat, membentang ±30 km di utara Kota
-                  Ampenan serta mudah dijangkau dari bandara dan pelabuhan laut.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bagian 2: Preview RiTest Speedtest -->
+    <!-- Bagian 02: RiTest Speedtest -->
     <section id="ritest" class="section section-ritest" aria-labelledby="heading-ritest">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-index">02 / Aplikasi Pengujian Jaringan</span>
-            <h2 id="heading-ritest" class="section-title">RiTest Speedtest (speedtest.bersama.cloud)</h2>
+            <h2 id="heading-ritest" class="section-title">RiTest Speedtest</h2>
             <p class="section-subtitle">
-              Aplikasi web untuk pengujian akurat kestabilan sinyal, bandwidth multi-stream (download dan upload), serta
+              Aplikasi web untuk pengujian kestabilan sinyal, bandwidth multi-stream (download dan upload), serta
               pemantauan latensi rute game dan server populer.
             </p>
           </div>
-          <a href="https://speedtest.bersama.cloud" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Buka RiTest Speedtest
-          </a>
+          <div class="hero-cta-row">
+            <a href="https://speedtest.bersama.cloud" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Demo
+            </a>
+            <!-- TODO: Tambahkan tombol Kode ke URL repositori RiTest jika publik -->
+          </div>
         </div>
 
         <!-- Baris 1: Dashboard Multi-Stream & Dial Uji Kecepatan -->
@@ -2604,7 +2369,7 @@
                 data-img="gambar/Aplikasi Pengujian Kualitas Jaringan (RiTest) speedtest.bersama.cloud/cb21d476-c118-4775-980c-7740941d88a6.png"
                 data-title="Dashboard Pengujian Multi-Stream (Internet Speed & Stability Test)"
                 data-caption="Menampilkan logo RiTest, mode SpeedTest Multi-Stream dan Latensi Game Live, notifikasi estimasi lokasi IP, serta metrik PING, JITTER, DOWNLOAD, dan UPLOAD."
-                data-url="https://speedtest.bersama.cloud" data-cta="Buka RiTest Speedtest"
+                data-url="https://speedtest.bersama.cloud" data-cta="Buka Demo RiTest"
                 aria-label="Perbesar pratinjau Dashboard RiTest">
                 <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot dashboard RiTest Multi-Stream asli -->
                 <img
@@ -2615,11 +2380,23 @@
             </div>
             <div class="ritest-card-body">
               <h3 class="ritest-card-title">Dashboard Pengujian Multi-Stream</h3>
-              <p class="ritest-card-desc">
-                Antarmuka "Internet Speed &amp; Stability Test" dengan dua mode utama: <strong>SpeedTest
-                  Multi-Stream</strong> dan <strong>Latensi Game Live</strong>, notifikasi estimasi lokasi IP, serta
-                empat kartu metrik utama.
-              </p>
+              <dl class="project-spec">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Pengguna membutuhkan alat uji kecepatan yang sekaligus menampilkan kestabilan sinyal (jitter) dan
+                    rute latensi server dalam satu antarmuka.</dd>
+                </div>
+                <!-- TODO: Tambahkan dt/dd Peran saya dan Stack di RiTest -->
+                <div>
+                  <dt>Keputusan teknis</dt>
+                  <dd>Menggabungkan mode SpeedTest Multi-Stream (download &amp; upload) dan Latensi Game Live dengan
+                    empat metrik inti yang mudah dipahami.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Aplikasi web aktif dan dapat diuji langsung melalui speedtest.bersama.cloud.</dd>
+                </div>
+              </dl>
               <dl class="metric-list">
                 <div class="metric-item">
                   <div class="metric-head">
@@ -2672,7 +2449,7 @@
                 data-img="gambar/Aplikasi Pengujian Kualitas Jaringan (RiTest) speedtest.bersama.cloud/232cc183-1462-480c-ab9f-8a82254754d2.png"
                 data-title="Dial Uji Kecepatan (0 - 1000) &amp; Informasi Koneksi"
                 data-caption="Tombol tengah GO START TEST lengkap dengan deteksi Provider, IP Client IPv4 Publik, Sinyal Wi-Fi 2.4 GHz, dan Server Edge (Jakarta Edge)."
-                data-url="https://speedtest.bersama.cloud" data-cta="Buka RiTest Speedtest"
+                data-url="https://speedtest.bersama.cloud" data-cta="Buka Demo RiTest"
                 aria-label="Perbesar pratinjau Dial Uji Kecepatan RiTest">
                 <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot dial GO START TEST RiTest asli -->
                 <img
@@ -2709,14 +2486,14 @@
           </article>
         </div>
 
-        <!-- Baris 2: Matriks Latensi Game & Server Populer (Interactive Filter Preview) -->
+        <!-- Baris 2: Ringkasan Screenshot Matriks Latensi Game & Server Populer -->
         <article class="ritest-matrix-panel">
           <div class="matrix-top">
             <div class="ritest-media">
               <button type="button" class="media-trigger js-lightbox-trigger"
                 data-img="gambar/Aplikasi Pengujian Kualitas Jaringan (RiTest) speedtest.bersama.cloud/7a029414-aad5-48a1-baff-1980f44a444d.png"
                 data-title="Matriks Latensi Game &amp; Server Populer (Live ISP Route)"
-                data-caption="Rata-rata latensi game 115 ms, filter kategori target, serta kartu latensi server Valorant, Mobile Legends, Steam/Dota 2/CS2, Genshin Impact, PUBG Mobile/Free Fire, dan Roblox SEA."
+                data-caption="Pemantauan latensi rute ISP langsung ke kategori Game Populer, DNS & Cloud, serta Voice & Media."
                 data-url="https://speedtest.bersama.cloud" data-cta="Uji Langsung di RiTest"
                 aria-label="Perbesar pratinjau Matriks Latensi Game RiTest">
                 <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot Matriks Latensi Game RiTest asli -->
@@ -2728,198 +2505,110 @@
             </div>
 
             <div class="matrix-header-col">
-              <h3 class="ritest-card-title">Matriks Latensi Game &amp; Server Populer</h3>
+              <h3 class="ritest-card-title">Pemantauan Latensi Game &amp; Server (Live ISP Route)</h3>
               <p class="ritest-card-desc">
-                Simulasi daftar target rute server berdasarkan tampilan Live ISP Route di RiTest. Pilih kategori untuk
-                memfilter pratinjau target server:
+                RiTest menyediakan pemantauan latensi rute ISP secara langsung untuk berbagai target populer, meliputi
+                server <strong>Game Populer</strong> (Valorant, Mobile Legends, Steam/CS2, Genshin Impact, PUBG Mobile,
+                Roblox SEA), <strong>DNS &amp; Cloud</strong> (Jakarta Anycast), serta <strong>Voice &amp; Media</strong>
+                regional, lengkap dengan indikator status latensi dan tombol pengujian ulang.
               </p>
-              <div class="matrix-summary-pill">
-                <span>Contoh Tangkapan Layar:</span>
-                <strong>Rata-rata Game 115 ms (Live ISP Route)</strong>
-              </div>
-
-              <div class="filter-tabs" role="tablist" aria-label="Filter kategori target server RiTest">
-                <button type="button" class="filter-tab is-active" role="tab" aria-selected="true"
-                  data-filter="all">Semua Target</button>
-                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="game">Game
-                  Populer</button>
-                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="dns">DNS &amp;
-                  Cloud</button>
-                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="voice">Voice
-                  &amp; Media</button>
+              <div class="project-actions">
+                <a href="https://speedtest.bersama.cloud" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm">Demo Live ISP Route</a>
               </div>
             </div>
           </div>
-
-          <div class="matrix-bottom">
-            <ul class="server-list" id="server-list">
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>Valorant / League of Legends</strong>
-                  <span>Singapore (AWS AP-Southeast-1) · Kompetitif FPS</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">114 ms</span>
-                  <span class="status-tag status-warn">Tinggi / Lag</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>Mobile Legends: Bang Bang</strong>
-                  <span>Singapore / Jakarta Gateway · MOBA Mobile</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">123 ms</span>
-                  <span class="status-tag status-warn">Tinggi / Lag</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>Steam / Dota 2 / CS2</strong>
-                  <span>Singapore (Valve SEA Node) · PC Gaming</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">47 ms</span>
-                  <span class="status-tag status-good">Mulus</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>Genshin Impact / HoYoverse</strong>
-                  <span>Asia Server (Singapore) · Open-World RPG</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">53 ms</span>
-                  <span class="status-tag status-prime">Sangat Prima</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>PUBG Mobile / Free Fire</strong>
-                  <span>Singapore / Jakarta Edge · Battle Royale</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">35 ms</span>
-                  <span class="status-tag status-prime">Sangat Prima</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="game">
-                <div class="server-info">
-                  <strong>Roblox SEA</strong>
-                  <span>Asia Pacific Edge (SG/HK) · Metaverse / Sandbox</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">320 ms</span>
-                  <span class="status-tag status-warn">Tinggi / Lag</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="dns">
-                <div class="server-info">
-                  <strong>Jakarta Anycast (CGK / JKT)</strong>
-                  <span>Node DNS &amp; Routing Lokal</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">Edge</span>
-                  <span class="status-tag status-neutral">DNS &amp; Cloud</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="dns">
-                <div class="server-info">
-                  <strong>Jakarta Anycast (Google Edge)</strong>
-                  <span>Resolusi DNS &amp; Cloud Gateway</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">Edge</span>
-                  <span class="status-tag status-neutral">DNS &amp; Cloud</span>
-                </div>
-              </li>
-              <li class="server-item" data-category="voice">
-                <div class="server-info">
-                  <strong>ap-southeast-1 (Singapore)</strong>
-                  <span>Rute Voice &amp; Media Regional</span>
-                </div>
-                <div class="server-meta">
-                  <span class="server-ping">SEA</span>
-                  <span class="status-tag status-neutral">Voice &amp; Media</span>
-                </div>
-              </li>
-            </ul>
-          </div>
         </article>
       </div>
     </section>
 
-    <!-- Bagian 3: Preview VocaQuill -->
-    <section id="vocaquill" class="section section-vocaquill" aria-labelledby="heading-vocaquill">
+    <!-- Bagian 03: Riset Analisis Sentimen MSCI -->
+    <section id="riset" class="section section-research" aria-labelledby="heading-riset">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">03 / Aplikasi Web Edukasi</span>
-            <h2 id="heading-vocaquill" class="section-title">VocaQuill (vocaquill.vercel.app)</h2>
+            <span class="section-index">03 / Riset NLP &amp; Machine Learning</span>
+            <h2 id="heading-riset" class="section-title">Riset Analisis Sentimen MSCI</h2>
             <p class="section-subtitle">
-              Aplikasi web pembelajaran bahasa Inggris tingkat pemula untuk berlatih baca, dengar, dan eja melalui
-              fonetik, kosakata, kata kerja, pola kalimat, serta kuis latihan.
+              Kolaborasi tim peneliti Program Studi Teknologi Informasi Universitas Darma Persada untuk membandingkan
+              performa klasifikasi sentimen berbasis teks Bahasa Indonesia.
             </p>
           </div>
-          <a href="https://vocaquill.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Buka VocaQuill
-          </a>
+          <!-- TODO: Tambahkan tombol Kode dengan URL repo Riset MSCI jika sudah tersedia -->
         </div>
 
-        <article class="vocaquill-card">
-          <div class="vocaquill-media">
+        <article class="research-card">
+          <div class="research-media">
             <button type="button" class="media-trigger js-lightbox-trigger"
-              data-img="gambar/VocaQuill/vocaquill-preview.jpg"
-              data-title="VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris"
-              data-caption="Antarmuka pembelajaran bahasa Inggris pemula dengan tab Fonetik (0/20), Kosakata (0/35), Kata Kerja (0/25), Kalimat (50), Kuis Latihan, serta kartu pelafalan interaktif."
-              aria-label="Perbesar pratinjau aplikasi VocaQuill">
-              <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot aplikasi VocaQuill asli -->
-              <img src="gambar/VocaQuill/vocaquill-preview.jpg"
-                alt="Antarmuka VocaQuill menampilkan tab Fonetik, Kosakata, Kata Kerja, Kalimat, Kuis Latihan, pelacakan Progres Dikuasai 0/80, serta kartu Cat, Cake, Bed, dan See"
-                width="1024" height="512" loading="lazy" class="vocaquill-img">
+              data-img="gambar/Profil & Proyek GitHub github.comanrchrt275/e17704c3-6b5a-41ae-83d9-a0d2693799c8.png"
+              data-title="Riset Analisis Sentimen MSCI (SVM vs Logistic Regression)"
+              data-caption="Kolaborasi tim peneliti Program Studi Teknologi Informasi Universitas Darma Persada menggunakan Python, Scikit-Learn, dan NLP/TF-IDF."
+              aria-label="Perbesar pratinjau Riset Analisis Sentimen MSCI">
+              <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot README riset analisis sentimen MSCI asli -->
+              <img src="gambar/Profil & Proyek GitHub github.comanrchrt275/e17704c3-6b5a-41ae-83d9-a0d2693799c8.png"
+                alt="Tampilan README kolaborasi riset analisis sentimen MSCI tim peneliti Program Studi Teknologi Informasi Universitas Darma Persada"
+                width="480" height="390" loading="lazy" class="github-img">
             </button>
           </div>
 
-          <div class="vocaquill-body">
-            <h3 class="ritest-card-title">VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris</h3>
-            <p class="ritest-card-desc">
-              Dirancang dengan panduan <strong>3 Pilar Dasar Bahasa Inggris</strong>, filter kategori fonetik (Vokal,
-              Konsonan Khusus, Huruf Bisu), toggle Tampilkan Arti, audio pelafalan, dan pelacakan progres penguasaan
-              materi.
-            </p>
-            <dl class="telemetry-grid">
+          <div class="research-body">
+            <div class="repo-top">
+              <span class="repo-visibility">Riset Kolaborasi · Universitas Darma Persada</span>
+              <span class="repo-lang">Python 3.10+ · Scikit-Learn 1.0+ · NLP / TF-IDF</span>
+            </div>
+            <h3 class="research-title">
+              Perbandingan Support Vector Machine dan Logistic Regression untuk Analisis Sentimen Pengguna Media Sosial
+              X terhadap Usulan Reklasifikasi Pasar Indonesia dari Emerging Market menjadi Standalone Market oleh MSCI
+            </h3>
+            <dl class="project-spec">
               <div>
-                <dt>Fonetik (0/20)</dt>
-                <dd>Short/Long vowel, konsonan &amp; huruf bisu</dd>
+                <dt>Masalah</dt>
+                <dd>Menganalisis respons sentimen publik berbahasa Indonesia di media sosial X terkait usulan
+                  reklasifikasi pasar Indonesia oleh MSCI dari Emerging Market ke Standalone Market.</dd>
               </div>
               <div>
-                <dt>Kosakata &amp; Kata Kerja</dt>
-                <dd>35 kosakata dasar &amp; 25 kata kerja</dd>
+                <dt>Peran saya</dt>
+                <dd>Text Preprocessing &amp; Lexicon: menyusun pipeline Sastrawi (stemming &amp; stopwords), pelabelan
+                  InSet &amp; Market Lexicon, serta penanganan negasi bahasa Indonesia.</dd>
               </div>
               <div>
-                <dt>Kalimat (50)</dt>
-                <dd>Pola kalimat dasar S + V + O</dd>
+                <dt>Stack</dt>
+                <dd>Python 3.10+, Scikit-Learn 1.0+, TF-IDF, Sastrawi, InSet &amp; Market Lexicon, SMOTE.</dd>
               </div>
               <div>
-                <dt>Kuis &amp; Progres</dt>
-                <dd>Pelacakan progres (0/80) &amp; kuis latihan</dd>
+                <dt>Keputusan teknis</dt>
+                <dd>Mengombinasikan normalisasi leksikon domain pasar dengan ekstraksi fitur TF-IDF dan penyeimbangan
+                  kelas SMOTE sebelum membandingkan SVM dan Logistic Regression.</dd>
               </div>
+              <!-- TODO: Tambahkan dt/dd Hasil (akurasi & F1-Score SVM vs Logistic Regression) -->
             </dl>
+            <ul class="research-team">
+              <li>
+                <strong>Sayyid Abdullah Azzam (@WAGONEPC)</strong>: Project Lead &amp; Data Scraping.
+              </li>
+              <li>
+                <strong>Andreas Rio Christian (@anrchrt275)</strong>: Text Preprocessing &amp; Lexicon.
+              </li>
+              <li>
+                <strong>Ridwan Wahyu Kurniawan (@rwku)</strong>: Modelling &amp; Hyperparameter Tuning.
+              </li>
+            </ul>
+            <!-- TODO: Tambahkan .project-actions dengan tombol Kode ke URL repo Riset MSCI -->
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Bagian 4: Preview GitHub & Proyek -->
+    <!-- Bagian 04: Profil & Proyek GitHub -->
     <section id="github-proyek" class="section section-github" aria-labelledby="heading-github">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">04 / Profil &amp; Repositori Kode</span>
+            <span class="section-index">04 / Profil &amp; Proyek GitHub</span>
             <h2 id="heading-github" class="section-title">Profil &amp; Proyek GitHub (@anrchrt275)</h2>
             <p class="section-subtitle">
-              Arsip proyek pengembangan web, aplikasi mobile lintas platform, sistem informasi rumah sakit, serta riset
-              analisis sentimen NLP.
+              Arsip proyek pengembangan web dan aplikasi mobile lintas platform beserta struktur kode pada repositori
+              GitHub publik.
             </p>
           </div>
           <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -2933,7 +2622,7 @@
             <button type="button" class="media-trigger js-lightbox-trigger"
               data-img="gambar/Profil & Proyek GitHub github.comanrchrt275/2bac08b5-c76d-462f-aa75-11ea968f66c9.png"
               data-title="Profil &amp; README GitHub (anrchrt275)"
-              data-caption="Identitas Andreas Rio Christian (he/him), mahasiswa Teknologi Informasi Universitas Darma Persada, daftar teknologi, kontak, dan grafik aktivitas."
+              data-caption="Identitas Andreas Rio Christian (he/him), mahasiswa Teknologi Informasi Universitas Darma Persada, daftar teknologi, dan grafik aktivitas."
               data-url="https://github.com/anrchrt275/" data-cta="Buka Profil GitHub"
               aria-label="Perbesar pratinjau Profil GitHub anrchrt275">
               <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot halaman profil GitHub anrchrt275 asli -->
@@ -2948,7 +2637,7 @@
               <h3>Andreas Rio Christian</h3>
               <p class="profile-handle">anrchrt275 · he/him</p>
               <p class="profile-bio">
-                Mahasiswa Teknologi Informasi (Semester 7) di Universitas Darma Persada. Berfokus pada pengembangan web
+                Mahasiswa Teknologi Informasi tingkat akhir di Universitas Darma Persada. Berfokus pada pengembangan web
                 (PHP, JavaScript, arsitektur kode bersih dan skalabel) serta eksplorasi perangkat lunak dan perangkat
                 keras komputer.
               </p>
@@ -2971,11 +2660,12 @@
             </div>
 
             <div class="contact-block">
-              <h4 class="detail-heading">Tautan &amp; Kontak di README</h4>
+              <h4 class="detail-heading">Tautan di README</h4>
               <div class="contact-links">
-                <span>Instagram: @anrchrt_</span>
-                <span>YouTube: @anrchrt_</span>
-                <span>Discord: nadya07586</span>
+                <a href="https://www.instagram.com/anrchrt_/" target="_blank" rel="noopener noreferrer">Instagram:
+                  @anrchrt_</a>
+                <a href="https://www.youtube.com/@anrchrt_" target="_blank" rel="noopener noreferrer">YouTube:
+                  @anrchrt_</a>
               </div>
             </div>
           </div>
@@ -2990,7 +2680,6 @@
                 data-img="gambar/Profil & Proyek GitHub github.comanrchrt275/bf98f9a0-d72b-4ba8-8fef-c317852a8e49.png"
                 data-title="Sentosa Hospital Management System"
                 data-caption="Repositori publik berbasis PHP (96.2%), CSS (2.9%), dan JavaScript (0.9%) dengan struktur assets, config, includes, pages, serta database aquorder_db_rio.sql."
-                data-url="https://github.com/anrchrt275/" data-cta="Lihat di GitHub"
                 aria-label="Perbesar pratinjau Sentosa Hospital Management System">
                 <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot repo Hospital-Management-System asli -->
                 <img src="gambar/Profil & Proyek GitHub github.comanrchrt275/bf98f9a0-d72b-4ba8-8fef-c317852a8e49.png"
@@ -3004,16 +2693,33 @@
                 <span class="repo-lang">PHP 96.2% · CSS 2.9% · JS 0.9%</span>
               </div>
               <h3 class="repo-title">Sentosa Hospital Management System</h3>
-              <p class="repo-desc">
-                Sistem manajemen rumah sakit berbasis web PHP dengan alur autentikasi lengkap dan pemisahan konfigurasi
-                serta halaman modul.
-              </p>
-              <div class="repo-structure">
-                <span class="structure-label">Struktur Utama:</span>
-                <code>assets/</code> <code>config/</code> <code>includes/</code> <code>pages/</code>
-                <code>aquorder_db_rio.sql</code> <code>index.php</code> <code>login.php</code> <code>register.php</code>
-                <code>logout.php</code>
-              </div>
+              <dl class="project-spec">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Kebutuhan sistem manajemen data rumah sakit berbasis web dengan alur autentikasi pengguna dan
+                    pengelolaan halaman yang terstruktur.</dd>
+                </div>
+                <div>
+                  <dt>Peran saya</dt>
+                  <dd>Pengembang aplikasi web backend/frontend serta skema basis data SQL.</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>PHP (96.2%), CSS (2.9%), JavaScript (0.9%), MySQL (<code>aquorder_db_rio.sql</code>).</dd>
+                </div>
+                <div>
+                  <dt>Keputusan teknis</dt>
+                  <dd>Memisahkan direktori <code>assets/</code>, <code>config/</code>, <code>includes/</code>, dan
+                    <code>pages/</code> beserta alur <code>index.php</code>, <code>login.php</code>,
+                    <code>register.php</code>, dan <code>logout.php</code>.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Repositori web manajemen rumah sakit publik yang siap dijalankan pada lingkungan PHP &amp; MySQL.
+                  </dd>
+                </div>
+              </dl>
+              <!-- TODO: Tambahkan .project-actions dengan tombol Kode ke URL repo Hospital -->
             </div>
           </article>
 
@@ -3024,7 +2730,6 @@
                 data-img="gambar/Profil & Proyek GitHub github.comanrchrt275/130cd729-949c-43ec-9037-b0051f53f063.png"
                 data-title="Mobile App Catat Uang (mobileappscatatuang)"
                 data-caption="Aplikasi Flutter lintas platform (Dart 73.4%, C++ 9%, PHP 8.8%, CMake 7.1%) lengkap dengan backend API PHP, database, dan dokumentasi PDF."
-                data-url="https://github.com/anrchrt275/" data-cta="Lihat di GitHub"
                 aria-label="Perbesar pratinjau Mobile App Catat Uang">
                 <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot repo mobileappscatatuang asli -->
                 <img src="gambar/Profil & Proyek GitHub github.comanrchrt275/130cd729-949c-43ec-9037-b0051f53f063.png"
@@ -3038,77 +2743,116 @@
                 <span class="repo-lang">Dart 73.4% · C++ 9% · PHP 8.8% · CMake 7.1%</span>
               </div>
               <h3 class="repo-title">Mobile App Catat Uang (mobileappscatatuang)</h3>
-              <p class="repo-desc">
-                Aplikasi pencatatan keuangan lintas platform menggunakan Flutter dengan backend API berbasis PHP dan
-                dokumentasi proyek terstruktur.
-              </p>
-              <div class="repo-structure">
-                <span class="structure-label">Direktori Proyek:</span>
-                <code>android/</code> <code>ios/</code> <code>linux/</code> <code>macos/</code> <code>windows/</code>
-                <code>web/</code> <code>api/</code> <code>database/</code> <code>dokumentasi PDF/</code>
-              </div>
+              <dl class="project-spec">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Kebutuhan aplikasi pencatatan keuangan pribadi lintas platform yang terhubung ke penyimpanan data
+                    terpusat.</dd>
+                </div>
+                <div>
+                  <dt>Peran saya</dt>
+                  <dd>Pengembang aplikasi Flutter lintas platform serta integrasi backend API PHP dan dokumentasi.</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>Dart / Flutter (73.4%), C++ (9%), PHP (8.8%), CMake (7.1%), Database SQL.</dd>
+                </div>
+                <div>
+                  <dt>Keputusan teknis</dt>
+                  <dd>Menggunakan basis kode Flutter lintas target (<code>android/</code>, <code>ios/</code>,
+                    <code>web/</code>, desktop) dengan direktori <code>api/</code>, <code>database/</code>, dan
+                    <code>dokumentasi PDF/</code> terpisah.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Aplikasi pencatatan keuangan lintas platform terpublikasi di GitHub bersama dokumentasi PDF.</dd>
+                </div>
+              </dl>
+              <!-- TODO: Tambahkan .project-actions dengan tombol Kode ke URL repo Catat Uang -->
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- 4. Spotlight Riset Analisis Sentimen MSCI -->
-        <article class="research-card">
-          <div class="research-media">
+    <!-- Bagian 05: VocaQuill -->
+    <section id="vocaquill" class="section section-vocaquill" aria-labelledby="heading-vocaquill">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">05 / Aplikasi Web Edukasi</span>
+            <h2 id="heading-vocaquill" class="section-title">VocaQuill</h2>
+            <p class="section-subtitle">
+              Aplikasi web pembelajaran bahasa Inggris tingkat pemula untuk berlatih baca, dengar, dan eja melalui
+              fonetik, kosakata, kata kerja, pola kalimat, serta kuis latihan.
+            </p>
+          </div>
+          <a href="https://vocaquill.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Demo
+          </a>
+        </div>
+
+        <article class="vocaquill-card">
+          <div class="vocaquill-media">
             <button type="button" class="media-trigger js-lightbox-trigger"
-              data-img="gambar/Profil & Proyek GitHub github.comanrchrt275/e17704c3-6b5a-41ae-83d9-a0d2693799c8.png"
-              data-title="Riset Analisis Sentimen MSCI (SVM vs Logistic Regression)"
-              data-caption="Kolaborasi tim peneliti Program Studi Teknologi Informasi Universitas Darma Persada menggunakan Python, Scikit-Learn, dan NLP/TF-IDF."
-              data-url="https://github.com/anrchrt275/" data-cta="Lihat Riset di GitHub"
-              aria-label="Perbesar pratinjau Riset Analisis Sentimen MSCI">
-              <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot README riset analisis sentimen MSCI asli -->
-              <img src="gambar/Profil & Proyek GitHub github.comanrchrt275/e17704c3-6b5a-41ae-83d9-a0d2693799c8.png"
-                alt="Tampilan README kolaborasi riset analisis sentimen MSCI tim peneliti Program Studi Teknologi Informasi Universitas Darma Persada"
-                width="480" height="390" loading="lazy" class="github-img">
+              data-img="gambar/VocaQuill/vocaquill-preview.jpg"
+              data-title="VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris"
+              data-caption="Antarmuka pembelajaran bahasa Inggris pemula dengan tab Fonetik (0/20), Kosakata (0/35), Kata Kerja (0/25), Kalimat (50), Kuis Latihan, serta kartu pelafalan interaktif."
+              data-url="https://vocaquill.vercel.app/" data-cta="Buka Demo VocaQuill"
+              aria-label="Perbesar pratinjau aplikasi VocaQuill">
+              <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot aplikasi VocaQuill asli -->
+              <img src="gambar/VocaQuill/vocaquill-preview.jpg"
+                alt="Antarmuka VocaQuill menampilkan tab Fonetik, Kosakata, Kata Kerja, Kalimat, Kuis Latihan, pelacakan Progres Dikuasai 0/80, serta kartu Cat, Cake, Bed, dan See"
+                width="1024" height="512" loading="lazy" class="vocaquill-img">
             </button>
           </div>
 
-          <div class="research-body">
-            <div class="repo-top">
-              <span class="repo-visibility">Riset Kolaborasi · Universitas Darma Persada</span>
-              <span class="repo-lang">Python 3.10+ · Scikit-Learn 1.0+ · NLP / TF-IDF</span>
+          <div class="vocaquill-body">
+            <h3 class="ritest-card-title">VocaQuill: Baca, Dengar &amp; Eja Bahasa Inggris</h3>
+            <dl class="project-spec">
+              <div>
+                <dt>Masalah</dt>
+                <dd>Pembelajar bahasa Inggris tingkat pemula sering kesulitan menemukan media latihan fonetik, pelafalan,
+                  dan pola kalimat dasar dalam satu halaman yang terstruktur.</dd>
+              </div>
+              <div>
+                <dt>Peran saya</dt>
+                <dd>Perancang antarmuka dan pengembang aplikasi web.</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>Aplikasi Web (deploy di Vercel).</dd>
+              </div>
+              <div>
+                <dt>Keputusan teknis</dt>
+                <dd>Membagi materi ke 3 pilar dasar (Fonetik 0/20, Kosakata 0/35 &amp; Kata Kerja 0/25, Kalimat 50 pola
+                  S+V+O) dengan filter kategori fonetik, audio pelafalan, toggle arti, dan pelacakan progres 0/80.</dd>
+              </div>
+              <div>
+                <dt>Hasil</dt>
+                <dd>Aplikasi web edukasi aktif dan dapat digunakan langsung di vocaquill.vercel.app.</dd>
+              </div>
+            </dl>
+            <div class="project-actions">
+              <a href="https://vocaquill.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm">Demo</a>
+              <!-- TODO: Tambahkan tombol Kode ke URL repo VocaQuill jika publik -->
             </div>
-            <h3 class="research-title">
-              Perbandingan Support Vector Machine dan Logistic Regression untuk Analisis Sentimen Pengguna Media Sosial
-              X terhadap Usulan Reklasifikasi Pasar Indonesia dari Emerging Market menjadi Standalone Market oleh MSCI
-            </h3>
-            <p class="repo-desc">
-              Penelitian komparasi analisis sentimen oleh tim Program Studi Teknologi Informasi Universitas Darma
-              Persada dengan pembagian peran terstruktur:
-            </p>
-            <ul class="research-team">
-              <li>
-                <strong>Sayyid Abdullah Azzam (@WAGONEPC)</strong>: Project Lead &amp; Data Scraping (metodologi riset,
-                pengumpulan tweet X, data cleaning).
-              </li>
-              <li>
-                <strong>Andreas Rio Christian (@anrchrt275)</strong>: Text Preprocessing &amp; Lexicon (pipeline
-                Sastrawi stemming &amp; stopwords, pelabelan leksikon InSet &amp; Market Lexicon, penanganan negasi
-                bahasa Indonesia).
-              </li>
-              <li>
-                <strong>Ridwan Wahyu Kurniawan (@rwku)</strong>: Modelling &amp; Hyperparameter Tuning (ekstraksi fitur
-                TF-IDF, SMOTE, pelatihan SVM &amp; Logistic Regression, evaluasi akurasi &amp; F1-Score).
-              </li>
-            </ul>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Bagian 4: Preview CV -->
+    <!-- Bagian 06: Curriculum Vitae -->
     <section id="cv" class="section section-cv" aria-labelledby="heading-cv">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">05 / Curriculum Vitae</span>
-            <h2 id="heading-cv" class="section-title">Pratinjau CV Andreas Rio Christian</h2>
+            <span class="section-index">06 / Curriculum Vitae</span>
+            <h2 id="heading-cv" class="section-title">Curriculum Vitae</h2>
             <p class="section-subtitle">
-              Ringkasan dokumen Curriculum Vitae resmi sebelum Anda membuka berkas lengkapnya di Google Drive.
+              Ringkasan dokumen Curriculum Vitae resmi yang dapat diunduh langsung dalam format PDF atau dilihat melalui
+              Google Drive.
             </p>
           </div>
         </div>
@@ -3118,12 +2862,12 @@
             <button type="button" class="media-trigger js-lightbox-trigger"
               data-img="gambar/cv/c283c524-30ae-4db5-96aa-000ba2ed21ac.png"
               data-title="Curriculum Vitae: Andreas Rio Christian"
-              data-caption="Mahasiswa Teknologi Informasi Semester 7 Universitas Darma Persada dengan fokus pada Web Development dan Cybersecurity."
+              data-caption="Mahasiswa Teknologi Informasi tingkat akhir Universitas Darma Persada dengan fokus pada Web Development serta minat pada keamanan siber."
               data-url="https://drive.google.com/file/d/1KPsnBB0l8sx63VONZc13gNJt0K5tpVL8/view?usp=drive_link"
               data-cta="Buka CV di Google Drive" aria-label="Perbesar pratinjau CV Andreas Rio Christian">
               <!-- PETUNJUK GANTI ASET: Ganti atribut src dengan gambar preview CV asli Anda jika memindahkan folder aset -->
               <img src="gambar/cv/c283c524-30ae-4db5-96aa-000ba2ed21ac.png"
-                alt="Pratinjau bagian atas CV Andreas Rio Christian beserta foto profil, lokasi Jakarta Timur, kontak, dan ringkasan fokus Web Development dan Cybersecurity"
+                alt="Pratinjau bagian atas CV Andreas Rio Christian beserta foto profil, lokasi Jakarta Timur, kontak, dan ringkasan fokus Web Development"
                 width="980" height="430" loading="lazy" class="cv-img">
             </button>
           </div>
@@ -3131,26 +2875,184 @@
           <div class="cv-body">
             <h3 class="repo-title">Andreas Rio Christian</h3>
             <p class="repo-desc">
-              Mahasiswa Teknologi Informasi Semester 7 di Universitas Darma Persada yang berfokus pada pengembangan web
-              (Web Development) dan keamanan siber (Cybersecurity).
+              Mahasiswa Teknologi Informasi tingkat akhir di Universitas Darma Persada yang berfokus pada pengembangan
+              web (Web Development) serta memiliki minat pada keamanan siber dan jaringan.
             </p>
             <ul class="cv-meta-list">
-              <li><strong>Domisili:</strong> East Jakarta, DKI Jakarta 13930, Indonesia</li>
-              <li><strong>Telepon:</strong> +62881010180747</li>
+              <li><strong>Domisili:</strong> Jakarta Timur, DKI Jakarta, Indonesia</li>
               <li><strong>Email:</strong> riochristian36@gmail.com</li>
             </ul>
             <div class="cv-actions">
+              <a href="cv.pdf" download class="btn btn-primary btn-sm">Unduh CV</a>
               <a href="https://drive.google.com/file/d/1KPsnBB0l8sx63VONZc13gNJt0K5tpVL8/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                Lihat CV Lengkap (Google Drive)
+                target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Buka di Google Drive
               </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bagian 07: Kontak -->
+    <section id="kontak" class="section section-contact" aria-labelledby="heading-kontak">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">07 / Kontak</span>
+            <h2 id="heading-kontak" class="section-title">Hubungi Saya</h2>
+            <p class="section-subtitle">
+              Terbuka untuk diskusi proyek web, kolaborasi pengembangan aplikasi, maupun kesempatan karier di bidang
+              Teknologi Informasi.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <span class="contact-card-label">Email</span>
+            <h3 class="contact-card-value">riochristian36@gmail.com</h3>
+            <p class="contact-card-desc">Cara tercepat untuk menghubungi saya terkait kolaborasi atau peluang kerja.</p>
+            <div class="contact-card-actions">
+              <a href="mailto:riochristian36@gmail.com" class="btn btn-primary btn-sm">Kirim Email</a>
               <button type="button" id="copy-email-btn" class="btn btn-outline btn-sm"
                 data-email="riochristian36@gmail.com">
                 Salin Email
               </button>
             </div>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-card-label">WhatsApp</span>
+            <h3 class="contact-card-value">+62 881-0101-80747</h3>
+            <p class="contact-card-desc">Respon cepat melalui pesan langsung WhatsApp untuk diskusi atau pertanyaan.</p>
+            <div class="contact-card-actions">
+              <a href="https://wa.me/62881010180747" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm">Chat WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-card-label">GitHub</span>
+            <h3 class="contact-card-value">@anrchrt275</h3>
+            <p class="contact-card-desc">Lihat repositori kode, dokumentasi proyek, dan aktivitas pengembangan saya.</p>
+            <div class="contact-card-actions">
+              <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm">Buka GitHub</a>
+            </div>
+          </article>
+
+          <!-- TODO: Tambahkan kartu LinkedIn jika URL LinkedIn sudah disediakan:
+          <article class="contact-card">
+            <span class="contact-card-label">LinkedIn</span>
+            <h3 class="contact-card-value">Andreas Rio Christian</h3>
+            <div class="contact-card-actions">
+              <a href="https://www.linkedin.com/in/..." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka LinkedIn</a>
+            </div>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 08: Blog Wisata (Ringkasan) -->
+    <section id="blog-wisata" class="section section-travel" aria-labelledby="heading-travel">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">08 / Catatan Lainnya</span>
+            <h2 id="heading-travel" class="section-title">Blog Wisata Nusantara</h2>
+            <p class="section-subtitle">
+              Arsip tulisan pribadi mengenai destinasi alam Indonesia di Blogspot.
+            </p>
           </div>
-        </article>
+          <a href="https://andreas278.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Kunjungi Blogspot
+          </a>
+        </div>
+
+        <div class="travel-banner">
+          <!-- PETUNJUK GANTI ASET: Ganti atribut src dengan path gambar banner wisata asli Anda jika memindahkan folder aset -->
+          <img src="gambar/Blog Wisata andreas278.blogspot.com/6bed1cdf-61bd-4aeb-a81a-a602473b4f96.jfif"
+            alt="Banner Travel dengan pemandangan gugusan pulau dan teluk berpasir putih saat senja dengan dua pendaki di puncak bukit"
+            width="1200" height="520" loading="lazy" class="travel-banner-img">
+          <div class="travel-banner-scrim" aria-hidden="true"></div>
+          <div class="travel-banner-content">
+            <h3 class="travel-banner-title">Travel</h3>
+            <p class="travel-banner-subtitle">Ikuti Keseruan Menjelajahi Wisata Alam</p>
+          </div>
+        </div>
+
+        <div class="travel-compact-grid">
+          <article class="article-card">
+            <div class="article-media">
+              <button type="button" class="media-trigger js-lightbox-trigger"
+                data-img="gambar/Blog Wisata andreas278.blogspot.com/47a5975f-3577-4415-9350-01b294383a73.png"
+                data-title="KEINDAHAN PESONA RAJA AMPAT YANG BIKIN MATA TAK BERKEDIP"
+                data-caption="Kamis, 29 Agustus 2019. Raja Ampat, salah satu destinasi wisata bawah laut terbaik di Indonesia termasuk gugusan pulau Pianemo."
+                data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
+                aria-label="Perbesar pratinjau artikel Raja Ampat">
+                <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Raja Ampat asli -->
+                <img src="gambar/Blog Wisata andreas278.blogspot.com/47a5975f-3577-4415-9350-01b294383a73.png"
+                  alt="Pratinjau artikel Raja Ampat beserta foto gugusan pulau Pianemo" width="640" height="480"
+                  loading="lazy" class="article-img">
+              </button>
+            </div>
+            <div class="article-body">
+              <time datetime="2019-08-29" class="article-date">29 Agustus 2019</time>
+              <h3 class="article-title">Pesona Raja Ampat</h3>
+              <p class="article-excerpt">
+                Gugusan pulau di Papua Barat termasuk Pianemo sebagai salah satu destinasi bawah laut terbaik Indonesia.
+              </p>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-media">
+              <button type="button" class="media-trigger js-lightbox-trigger"
+                data-img="gambar/Blog Wisata andreas278.blogspot.com/d58d520f-0ae3-459c-9920-3d77e0e06496.png"
+                data-title="KEINDAHAN SUNSET DI PANTAI PARANGTRITIS"
+                data-caption="Rabu, 28 Agustus 2019. Senja di pantai Parangtritis, sekitar 27 km dari pusat Kota Jogja dengan pengalaman naik bendi sore hari."
+                data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
+                aria-label="Perbesar pratinjau artikel Pantai Parangtritis">
+                <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Pantai Parangtritis asli -->
+                <img src="gambar/Blog Wisata andreas278.blogspot.com/d58d520f-0ae3-459c-9920-3d77e0e06496.png"
+                  alt="Pratinjau artikel Sunset di Pantai Parangtritis dengan foto bendi saat senja" width="600"
+                  height="450" loading="lazy" class="article-img">
+              </button>
+            </div>
+            <div class="article-body">
+              <time datetime="2019-08-28" class="article-date">28 Agustus 2019</time>
+              <h3 class="article-title">Sunset Pantai Parangtritis</h3>
+              <p class="article-excerpt">
+                Sekitar 27 km dari pusat Kota Jogja dengan pemandangan senja dan pengalaman naik bendi sore hari.
+              </p>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-media">
+              <button type="button" class="media-trigger js-lightbox-trigger"
+                data-img="gambar/Blog Wisata andreas278.blogspot.com/0bc28f59-cbd5-466d-9d31-e8b04eaeac7b.png"
+                data-title="KEINDAHAN PANTAI SENGGIGI"
+                data-caption="Selasa, 27 Agustus 2019. Destinasi wisata di Pulau Lombok, Nusa Tenggara Barat (±30 km di utara Kota Ampenan)."
+                data-url="https://andreas278.blogspot.com" data-cta="Baca di Blogspot"
+                aria-label="Perbesar pratinjau artikel Pantai Senggigi">
+                <!-- PETUNJUK GANTI ASET: Ganti src dengan screenshot artikel Pantai Senggigi asli -->
+                <img src="gambar/Blog Wisata andreas278.blogspot.com/0bc28f59-cbd5-466d-9d31-e8b04eaeac7b.png"
+                  alt="Pratinjau artikel Keindahan Pantai Senggigi Lombok" width="600" height="380" loading="lazy"
+                  class="article-img">
+              </button>
+            </div>
+            <div class="article-body">
+              <time datetime="2019-08-27" class="article-date">27 Agustus 2019</time>
+              <h3 class="article-title">Pantai Senggigi Lombok</h3>
+              <p class="article-excerpt">
+                Destinasi pesisir di Pulau Lombok, Nusa Tenggara Barat, sekitar 30 km di utara Kota Ampenan.
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -3160,6 +3062,15 @@
     <div class="container footer-inner">
       <p class="footer-copy">&copy; 2026 Andreas Rio Christian</p>
       <div class="footer-socials" aria-label="Tautan media sosial">
+        <a href="https://wa.me/62881010180747" target="_blank" rel="noopener noreferrer" class="social-link"
+          aria-label="WhatsApp Andreas Rio Christian">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+            </path>
+          </svg>
+        </a>
         <a href="https://github.com/anrchrt275/" target="_blank" rel="noopener noreferrer" class="social-link"
           aria-label="GitHub Andreas Rio Christian">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -3197,8 +3108,6 @@
     </svg>
   </button>
 
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
     <span class="toast-icon" aria-hidden="true">
@@ -3222,8 +3131,7 @@
   </div>
 
   <!-- Lightbox / Modal Pratinjau Gambar -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-dialog">
       <div class="lightbox-header">
         <h2 id="lightbox-title" class="lightbox-title">Pratinjau Gambar</h2>
@@ -3247,10 +3155,12 @@
             <button type="button" id="lightbox-next" class="btn btn-outline btn-sm"
               aria-label="Gambar berikutnya">Berikutnya</button>
           </div>
+          <a id="lightbox-cta" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer"
+            hidden>Buka Tautan</a>
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -3259,17 +3169,27 @@
         document.documentElement.classList.add('js-animate');
       }
 
-      // 0. Scroll Progress Bar, Header Elevation & Back-to-Top
+      // 1. Scroll Progress Bar, Header Shrink, Parallax & Bottom-of-Page Nav Sync (rAF-throttled)
       const siteHeader = document.querySelector('.site-header');
-      const headerInner = siteHeader ? siteHeader.querySelector('.header-inner') : null;
-      const brandEl = siteHeader ? siteHeader.querySelector('.brand') : null;
-      const desktopNav = siteHeader ? siteHeader.querySelector('.desktop-nav') : null;
-      const headerActions = siteHeader ? siteHeader.querySelector('.header-actions') : null;
       const scrollProgress = document.getElementById('scroll-progress');
       const backToTopBtn = document.getElementById('back-to-top');
       const mobileBottomNav = document.querySelector('.mobile-bottom-nav');
       const siteFooter = document.querySelector('.site-footer');
       const heroSection = document.getElementById('top');
+      const navLinks = Array.from(document.querySelectorAll('.desktop-nav .nav-link, .mobile-bottom-nav .bottom-tab'));
+      const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
+      const projectSectionIds = new Set(['ritest', 'riset', 'github-proyek', 'vocaquill']);
+
+      function setActiveNavBySectionId(id) {
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href');
+          const isMobileProjectTab = link.classList.contains('bottom-tab') && href === '#ritest' && projectSectionIds.has(id);
+          const isMobileLastFallback = link.classList.contains('bottom-tab') && href === '#kontak' && id === 'blog-wisata';
+          link.classList.toggle('is-active', href === `#${id}` || isMobileProjectTab || isMobileLastFallback);
+        });
+      }
+
+      let scrollRafId = null;
 
       function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -3280,18 +3200,6 @@
           siteHeader.classList.toggle('is-scrolled', scrollTop > 12);
           const shrink = prefersReducedMotion ? 0 : Math.min(1, Math.max(0, scrollTop / 360));
           siteHeader.style.setProperty('--nav-shrink', shrink.toFixed(3));
-          if (brandEl) {
-            brandEl.classList.toggle('is-hidden', shrink >= 0.95);
-          }
-
-          if (window.innerWidth >= 1024 && desktopNav && headerActions && headerInner) {
-            const fullWidth = Math.min(1180, window.innerWidth - 24);
-            const compactWidth = desktopNav.offsetWidth + headerActions.offsetWidth + 22;
-            const currentWidth = fullWidth - (fullWidth - compactWidth) * shrink;
-            siteHeader.style.width = `${Math.round(currentWidth)}px`;
-          } else {
-            siteHeader.style.width = '';
-          }
         }
         if (scrollProgress) {
           scrollProgress.style.transform = `scaleX(${progress})`;
@@ -3300,7 +3208,7 @@
           backToTopBtn.hidden = scrollTop < 380;
         }
         if (heroSection && !prefersReducedMotion) {
-          const parallax = Math.min(Math.max(window.scrollY, 0), 560);
+          const parallax = Math.min(Math.max(scrollTop, 0), 560);
           heroSection.style.setProperty('--hero-parallax', `${parallax.toFixed(1)}px`);
         }
 
@@ -3314,10 +3222,23 @@
             backToTopBtn.classList.toggle('at-footer', touchingFooter);
           }
         }
+
+        if (docHeight > 0 && scrollTop >= docHeight - 24 && trackedSections.length > 0) {
+          const lastId = trackedSections[trackedSections.length - 1].getAttribute('id');
+          if (lastId) setActiveNavBySectionId(lastId);
+        }
       }
 
-      window.addEventListener('scroll', updateScrollUI, { passive: true });
-      window.addEventListener('resize', updateScrollUI, { passive: true });
+      function scheduleScrollUI() {
+        if (scrollRafId !== null) return;
+        scrollRafId = window.requestAnimationFrame(() => {
+          scrollRafId = null;
+          updateScrollUI();
+        });
+      }
+
+      window.addEventListener('scroll', scheduleScrollUI, { passive: true });
+      window.addEventListener('resize', scheduleScrollUI, { passive: true });
       updateScrollUI();
 
       if (backToTopBtn) {
@@ -3326,19 +3247,14 @@
         });
       }
 
-      // 0b. Active Nav Link & Scroll Reveal
-      const navLinks = Array.from(document.querySelectorAll('.desktop-nav .nav-link, .mobile-bottom-nav .bottom-tab'));
-      const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
-
+      // 2. Active Nav Link & Scroll Reveal
       if ('IntersectionObserver' in window && trackedSections.length > 0) {
         const navObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
-                navLinks.forEach((link) => {
-                  link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-                });
+                if (id) setActiveNavBySectionId(id);
               }
             });
           },
@@ -3348,7 +3264,7 @@
       }
 
       const revealTargets = document.querySelectorAll(
-        '.about-copy, .section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card'
+        '.about-copy, .section-header, .travel-banner, .article-card, .ritest-card, .ritest-matrix-panel, .vocaquill-card, .github-profile-card, .repo-card, .research-card, .cv-card, .contact-card'
       );
       revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
 
@@ -3369,47 +3285,15 @@
         revealTargets.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // 2. RiTest Matrix Category Filter Tabs
-      const filterTabs = document.querySelectorAll('.filter-tab');
-      const serverItems = document.querySelectorAll('.server-item');
-
-      filterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const selectedFilter = tab.getAttribute('data-filter');
-
-          filterTabs.forEach((btn) => {
-            const isSelected = btn === tab;
-            btn.classList.toggle('is-active', isSelected);
-            btn.setAttribute('aria-selected', String(isSelected));
-          });
-
-          let visibleOrder = 0;
-          serverItems.forEach((item) => {
-            const itemCategory = item.getAttribute('data-category');
-            const shouldShow = selectedFilter === 'all' || itemCategory === selectedFilter;
-            item.hidden = !shouldShow;
-            item.classList.remove('is-filtering');
-            if (shouldShow && !prefersReducedMotion) {
-              void item.offsetWidth;
-              item.style.animationDelay = `${Math.min(visibleOrder * 30, 180)}ms`;
-              item.classList.add('is-filtering');
-              visibleOrder += 1;
-            } else {
-              item.style.animationDelay = '';
-            }
-          });
-        });
-      });
-
       // 3. Lightbox / Pratinjau Gambar Modal
       const lightbox = document.getElementById('lightbox');
-      const lightboxBackdrop = document.getElementById('lightbox-backdrop');
       const lightboxClose = document.getElementById('lightbox-close');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxTitle = document.getElementById('lightbox-title');
       const lightboxCaption = document.getElementById('lightbox-caption');
       const lightboxPrev = document.getElementById('lightbox-prev');
       const lightboxNext = document.getElementById('lightbox-next');
+      const lightboxCta = document.getElementById('lightbox-cta');
 
       const triggers = Array.from(document.querySelectorAll('.js-lightbox-trigger'));
       let activeIndex = -1;
@@ -3423,11 +3307,24 @@
         const imgSrc = trigger.getAttribute('data-img') || '';
         const title = trigger.getAttribute('data-title') || 'Pratinjau Gambar';
         const caption = trigger.getAttribute('data-caption') || '';
+        const url = (trigger.getAttribute('data-url') || '').trim();
+        const ctaLabel = (trigger.getAttribute('data-cta') || '').trim();
 
         lightboxImg.src = imgSrc;
         lightboxImg.alt = title;
         lightboxTitle.textContent = title;
         lightboxCaption.textContent = caption;
+
+        if (lightboxCta) {
+          if (url) {
+            lightboxCta.href = url;
+            lightboxCta.textContent = ctaLabel || 'Buka Tautan';
+            lightboxCta.hidden = false;
+          } else {
+            lightboxCta.hidden = true;
+            lightboxCta.removeAttribute('href');
+          }
+        }
 
         if (lightboxPrev) {
           lightboxPrev.disabled = triggers.length <= 1;
@@ -3441,7 +3338,13 @@
         if (!lightbox) return;
         lastFocusedElement = triggerEl;
         renderLightboxItem(index);
-        lightbox.hidden = false;
+        if (!lightbox.open) {
+          if (typeof lightbox.showModal === 'function') {
+            lightbox.showModal();
+          } else {
+            lightbox.setAttribute('open', '');
+          }
+        }
         document.body.style.overflow = 'hidden';
         if (lightboxClose) {
           lightboxClose.focus();
@@ -3449,11 +3352,15 @@
       }
 
       function closeLightbox() {
-        if (!lightbox || lightbox.hidden) return;
-        lightbox.hidden = true;
-        document.body.style.overflow = '';
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-          lastFocusedElement.focus();
+        if (!lightbox || !lightbox.open) return;
+        if (typeof lightbox.close === 'function') {
+          lightbox.close();
+        } else {
+          lightbox.removeAttribute('open');
+          document.body.style.overflow = '';
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
         }
       }
 
@@ -3467,8 +3374,19 @@
         lightboxClose.addEventListener('click', closeLightbox);
       }
 
-      if (lightboxBackdrop) {
-        lightboxBackdrop.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (event) => {
+          if (event.target === lightbox) {
+            closeLightbox();
+          }
+        });
+
+        lightbox.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
+        });
       }
 
       if (lightboxPrev) {
@@ -3486,10 +3404,8 @@
       }
 
       document.addEventListener('keydown', (event) => {
-        if (!lightbox || lightbox.hidden) return;
-        if (event.key === 'Escape') {
-          closeLightbox();
-        } else if (event.key === 'ArrowLeft') {
+        if (!lightbox || !lightbox.open) return;
+        if (event.key === 'ArrowLeft') {
           const prevIndex = (activeIndex - 1 + triggers.length) % triggers.length;
           renderLightboxItem(prevIndex);
         } else if (event.key === 'ArrowRight') {
@@ -3497,42 +3413,6 @@
           renderLightboxItem(nextIndex);
         }
       });
-
-      // 4. Red Dot Pointer at Cursor Tip (desktop fine pointer only)
-      const cursorDot = document.getElementById('cursor-dot');
-      if (cursorDot && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        let dotScale = 1;
-        let lastX = -100;
-        let lastY = -100;
-
-        function renderCursorDot() {
-          cursorDot.style.transform = `translate3d(${lastX}px, ${lastY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
-        }
-
-        document.addEventListener('pointermove', (e) => {
-          lastX = e.clientX;
-          lastY = e.clientY;
-          cursorDot.classList.add('is-visible');
-          const overInteractive = Boolean(e.target && e.target.closest('a, button, [role="tab"]'));
-          dotScale = overInteractive ? 1.3 : 1;
-          cursorDot.classList.toggle('is-hovering', overInteractive);
-          renderCursorDot();
-        }, { passive: true });
-
-        document.addEventListener('pointerdown', () => {
-          dotScale = 0.8;
-          renderCursorDot();
-        }, { passive: true });
-
-        document.addEventListener('pointerup', () => {
-          dotScale = cursorDot.classList.contains('is-hovering') ? 1.3 : 1;
-          renderCursorDot();
-        }, { passive: true });
-
-        document.addEventListener('mouseleave', () => {
-          cursorDot.classList.remove('is-visible');
-        });
-      }
 
       // 5. Light / Dark Theme Toggle
       const themeToggle = document.getElementById('theme-toggle');
@@ -3551,15 +3431,35 @@
         }
       }
 
-      const savedTheme = localStorage.getItem('porto-theme');
-      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      function readSavedTheme() {
+        try {
+          return localStorage.getItem('porto-theme');
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeSavedTheme(theme) {
+        try {
+          localStorage.setItem('porto-theme', theme);
+        } catch (err) {
+          // Ignore storage errors (e.g., private browsing / disabled storage)
+        }
+      }
+
+      const savedTheme = readSavedTheme();
+      const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : (systemPrefersDark ? 'dark' : 'light');
+      applyTheme(initialTheme);
 
       if (themeToggle) {
         themeToggle.addEventListener('click', () => {
           const isCurrentlyDark = rootEl.getAttribute('data-theme') === 'dark';
           const nextTheme = isCurrentlyDark ? 'light' : 'dark';
           applyTheme(nextTheme);
-          localStorage.setItem('porto-theme', nextTheme);
+          writeSavedTheme(nextTheme);
         });
       }
 
@@ -3647,19 +3547,6 @@
           showToast(copied ? 'Email berhasil disalin' : 'Salin email secara manual', email);
         });
       }
-
-      // 8. Prevent Casual Text Selection & Copy Across Page
-      document.addEventListener('selectstart', (e) => {
-        if (!e.target.closest('input, textarea')) {
-          e.preventDefault();
-        }
-      });
-
-      document.addEventListener('copy', (e) => {
-        if (!e.target.closest('input, textarea')) {
-          e.preventDefault();
-        }
-      });
     });
   </script>
 </body>
