@@ -455,16 +455,24 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-height: 50px;
-      padding: 6px 4px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 2px;
       border-radius: 999px;
       color: var(--ink-muted);
       text-decoration: none;
-      font-size: clamp(0.625rem, 2.5vw, 0.72rem);
+      font-size: clamp(0.5625rem, 2.3vw, 0.7rem);
       font-weight: 600;
       line-height: 1.1;
       white-space: nowrap;
+      overflow: hidden;
       transition: background-color 180ms ease, color 180ms ease, transform 160ms ease;
+    }
+
+    .bottom-tab span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .bottom-tab:active {
@@ -639,8 +647,13 @@
         box-shadow: var(--shadow-md);
       }
 
+      .hero-section,
       .hero-poster-stage {
-        padding-top: 68px;
+        min-height: clamp(500px, 76svh, 740px);
+      }
+
+      .hero-poster-stage {
+        padding-top: 64px;
         padding-bottom: 0;
       }
 
@@ -652,8 +665,12 @@
       }
 
       .hero-poster-title {
-        top: 44%;
-        font-size: clamp(3.4rem, 19vw, 6.2rem);
+        top: 42%;
+        font-size: clamp(3.5rem, 18.5vw, 8.5rem);
+      }
+
+      .hero-poster-figure {
+        width: min(400px, 88vw);
       }
     }
 
@@ -672,6 +689,8 @@
       max-width: 72ch;
       margin-inline: auto;
       text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
     }
 
     .about-lead {
